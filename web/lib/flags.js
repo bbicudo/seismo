@@ -17,7 +17,7 @@ export function on(flags, key) {
 // Parâmetros públicos ajustados no /admin (SEO, contato). Sem resposta da API, valem os padrões.
 const PARAM_DEFAULTS = {
   seo_indexing: true, seo_index_characters: false, seo_sitemap_guilds: true,
-  seo_sitemap_towns: true, seo_sitemap_worlds_extra: true, public_contact: "",
+  seo_sitemap_towns: true, seo_sitemap_worlds_extra: true, public_contact: "", public_name: "", public_character: "",
 };
 
 export async function getParams() {

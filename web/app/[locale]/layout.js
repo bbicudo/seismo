@@ -79,7 +79,10 @@ export default async function LocaleLayout({ children, params }) {
             <a href={`/${locale}/opt-out`}>{t.nav_optout}</a>
             {on(f, "feedback_form") && <a href={`/${locale}/feedback`}>{t.nav_feedback}</a>}
           </nav>
-          {t.footer}
+          {t.footer.split(/(\{tibia\}|\{cipsoft\})/).map((part, i) =>
+            part === "{tibia}" ? <a key={i} href="https://www.tibia.com">Tibia</a>
+              : part === "{cipsoft}" ? <a key={i} href="https://www.cipsoft.com">CipSoft GmbH</a>
+                : part)}
         </footer>
         {on(f, "ui_mobile_cards") && <script dangerouslySetInnerHTML={{ __html: CARD_LABELS }} />}
       </body>
