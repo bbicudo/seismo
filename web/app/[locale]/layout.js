@@ -41,6 +41,8 @@ export async function generateMetadata({ params }) {
 }
 
 // Tabelas com a classe "cards" viram cartões no celular: cada célula ganha o rótulo da sua coluna.
+// conta a página vista (e a visita, na primeira página da aba) sem cookie: só totais por dia no servidor
+const HIT = `try{var v=0;try{if(!sessionStorage.getItem("sv")){v=1;sessionStorage.setItem("sv","1")}}catch(e){}navigator.sendBeacon("/hit",JSON.stringify({v:v}))}catch(e){}`;
 const CARD_LABELS = `document.querySelectorAll("table.cards").forEach(function(t){var h=[].map.call(t.querySelectorAll("thead th"),function(th){return th.textContent.trim()});t.querySelectorAll("tbody tr").forEach(function(r){var i=0;[].forEach.call(r.cells,function(c){if(!c.hasAttribute("data-label"))c.setAttribute("data-label",h[i]||"");if(c.textContent.trim()==="–")c.classList.add("empty");i+=c.colSpan||1})})})`;
 
 export default async function LocaleLayout({ children, params }) {
@@ -85,6 +87,7 @@ export default async function LocaleLayout({ children, params }) {
                 : part)}
         </footer>
         {on(f, "ui_mobile_cards") && <script dangerouslySetInnerHTML={{ __html: CARD_LABELS }} />}
+        {on(f, "traffic_count") && <script dangerouslySetInnerHTML={{ __html: HIT }} />}
       </body>
     </html>
   );

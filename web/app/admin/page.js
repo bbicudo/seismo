@@ -7,13 +7,14 @@ export const dynamic = "force-dynamic";
 const API = process.env.API_INTERNAL_URL || "http://api:8000";
 
 async function load() {
-  const [f, s, p, fb] = await Promise.all([
+  const [f, s, p, fb, tr] = await Promise.all([
     fetch(`${API}/v1/admin/flags`, { cache: "no-store" }).then((r) => r.json()),
     fetch(`${API}/v1/admin/status`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
     fetch(`${API}/v1/admin/params`, { cache: "no-store" }).then((r) => r.json()),
     fetch(`${API}/v1/admin/feedback`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(`${API}/v1/admin/traffic`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
-  return { ...f, status: s, params: p.params, feedback: fb };
+  return { ...f, status: s, params: p.params, feedback: fb, traffic: tr };
 }
 
 async function setParam(formData) {
@@ -212,6 +213,32 @@ export default async function Admin({ searchParams }) {
           </p>
         </section>
       </div>
+
+      {d.traffic && (
+        <section className="card" id="trafego">
+          <h2>Tráfego do site</h2>
+          <p className="muted">
+            Totais por mês (UTC), para o relatório que o programa de fansites pede até o dia 3 de cada mês, em
+            fansites@tibia.com. Visita = primeira página aberta numa aba; robôs e quem não roda JavaScript não contam.
+          </p>
+          {d.traffic.months.length === 0 ? <p className="muted">Nenhuma página contada ainda.</p> : (
+            <div className="tbl"><table>
+              <thead><tr><th>Mês</th><th className="n">Páginas vistas</th><th className="n">Visitas</th><th className="n">Visitas por dia</th><th className="n">Dias contados</th></tr></thead>
+              <tbody>
+                {d.traffic.months.map((x) => (
+                  <tr key={x.month}>
+                    <td>{x.month}</td>
+                    <td className="n">{x.pageviews.toLocaleString("pt-BR")}</td>
+                    <td className="n">{x.visits.toLocaleString("pt-BR")}</td>
+                    <td className="n">{Math.round(x.visits / Math.max(1, x.days)).toLocaleString("pt-BR")}</td>
+                    <td className="n">{x.days}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table></div>
+          )}
+        </section>
+      )}
 
       {d.feedback && (
         <section className="card" id="sugestoes">

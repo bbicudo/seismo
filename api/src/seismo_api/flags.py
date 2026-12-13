@@ -52,6 +52,8 @@ FLAGS: list[dict] = [
      "help": "Status público do coletor e das coletas."},
     {"key": "filter_battleye", "group": "site", "label": "Filtro de BattlEye",
      "help": "Na lista de mundos, filtro por BattlEye green (desde o lançamento) ou yellow (adicionado depois)."},
+    {"key": "traffic_count", "group": "site", "label": "Contagem de visitas",
+     "help": "Conta páginas vistas e visitas por dia, só os totais (sem cookie, IP ou dado por visitante), para o relatório mensal do programa de fansites da CipSoft. Os números aparecem no /admin."},
     {"key": "ui_mobile_cards", "group": "site", "label": "Tabelas em cartões no celular",
      "help": "No celular, as tabelas largas (hunts, raids, guilds, casas, impacto dos eventos) viram um cartão por linha. Desligado, ficam como tabela com rolagem lateral."},
     # coletas (desligar economiza requisições à TibiaData)
