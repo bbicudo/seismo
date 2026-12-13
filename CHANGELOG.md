@@ -5,6 +5,16 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+### Added
+
+- **Contact** section on the About page with the site owner's name, Tibia character (linked to tibia.com) and
+  e-mail, set in `/admin` (`public_name`, `public_character`, `public_contact`).
+
+### Changed
+
+- The footer and the About page state that Tibia is made by CipSoft and that its content and game graphics are
+  copyrighted by CipSoft GmbH, with links to tibia.com and cipsoft.com.
+
 ## [0.5.0] - 2026-11-23
 
 ### Changed

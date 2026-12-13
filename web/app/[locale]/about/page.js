@@ -1,4 +1,5 @@
 import { seo } from "../../../lib/seo";
+import { getFlags, getParams, on } from "../../../lib/flags";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -19,6 +20,12 @@ const CONTENT = {
     ],
     links: [["privacy", "Política de privacidade"], ["opt-out", "Tirar meu personagem do Seismo"]],
     code: "Código aberto:",
+    contact: "Contato",
+    who: "Responsável",
+    character: "Personagem",
+    email: "E-mail",
+    contact_form: "Para apontar um erro nos dados, use o formulário",
+    form_link: "Encontrou um erro?",
   },
   en: {
     title: "About Seismo",
@@ -30,12 +37,25 @@ const CONTENT = {
     ],
     links: [["privacy", "Privacy policy"], ["opt-out", "Remove my character from Seismo"]],
     code: "Open source:",
+    contact: "Contact",
+    who: "Run by",
+    character: "Character",
+    email: "E-mail",
+    contact_form: "To point out a mistake in the data, use the form",
+    form_link: "Found a mistake?",
   },
 };
 
 export default async function About({ params }) {
   const { locale } = await params;
   const c = CONTENT[locale] || CONTENT.pt;
+  const [p, f] = await Promise.all([getParams(), getFlags()]);
+  const char = p.public_character;
+  const rows = [
+    p.public_name && [c.who, p.public_name],
+    char && [c.character, <a key="c" href={`https://www.tibia.com/community/?subtopic=characters&name=${encodeURIComponent(char)}`}>{char}</a>],
+    p.public_contact && [c.email, <code key="e" style={{ userSelect: "all" }}>{p.public_contact}</code>],
+  ].filter(Boolean);
   return (
     <section className="card" style={{ maxWidth: 820 }}>
       <h1>{c.title}</h1>
@@ -43,6 +63,13 @@ export default async function About({ params }) {
       <ul>
         {c.links.map(([href, label]) => <li key={href}><a href={`/${locale}/${href}`}>{label}</a></li>)}
       </ul>
+      {rows.length > 0 && (
+        <>
+          <h2 style={{ marginTop: 22 }}>{c.contact}</h2>
+          <ul>{rows.map(([k, v]) => <li key={k}>{k}: {v}</li>)}</ul>
+          {on(f, "feedback_form") && <p className="muted">{c.contact_form} <a href={`/${locale}/feedback`}>{c.form_link}</a></p>}
+        </>
+      )}
       <p className="muted">{c.code} <a href="https://github.com/bbicudo/seismo">github.com/bbicudo/seismo</a></p>
     </section>
   );
