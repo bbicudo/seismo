@@ -7,6 +7,9 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ### Added
 
+- **Visit count**: page views and visits per day, totals only, with no cookie, IP or per-visitor data, listed per
+  month in `/admin` for the monthly traffic report of the CipSoft fansite programme (flag `traffic_count`). The privacy
+  page says so.
 - **Contact** section on the About page with the site owner's name, Tibia character (linked to tibia.com) and
   e-mail, set in `/admin` (`public_name`, `public_character`, `public_contact`).
 

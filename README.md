@@ -93,6 +93,8 @@ continuously and turns it into live statistics, maps and monthly summaries, in P
 - **Suggest a fix**: "Found a mistake?" link in the footer and on the utils pages, with a form to pick the tool (or
   "another part of the site") and describe the mistake; suggestions show up in `/admin`, no name, e-mail or IP is
   stored and each visitor is limited per hour (flag `feedback_form`, parameter `feedback_per_hour`).
+- **Visit count**: page views and visits per day, totals only (no cookie, IP or per-visitor data), shown per month in
+  `/admin` for the monthly traffic report of the CipSoft fansite programme (flag `traffic_count`).
 - **SEO**: sitemap, robots, canonical and pt/en alternate links, and a preview image for every page.
 - **Daily request cap** (34k by default) that keeps the load on TibiaData predictable.
 
