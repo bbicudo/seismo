@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+### Fixed
+
+- When TibiaData is down during the daily events collection, the day's boosted creature and boss are retried every
+  15 minutes instead of staying empty for the whole day.
+
 ### Added
 
 - **Visit count**: page views and visits per day, totals only, with no cookie, IP or per-visitor data, listed per

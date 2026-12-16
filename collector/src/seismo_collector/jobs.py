@@ -123,6 +123,8 @@ class DailyJobs:
                 items = await fn(day)
                 await self.record(job, day, items, time.monotonic() - t0)
                 return True
+        if flags.get("collect_events", True) and await self.retry_boosted(day):
+            return True
         if flags.get("collect_guilds", True) and await self.guild_details_batch(day):
             return True
         if flags.get("collect_houses", True) and await self.house_details_batch(day):
@@ -141,6 +143,21 @@ class DailyJobs:
     # ---------- eventos e destaques do dia (poucas requisições) ----------
     async def job_events(self, day: date) -> int:
         return await events.collect(self.pool, self.td, self.call, day, self.s.user_agent)
+
+    async def retry_boosted(self, day: date) -> bool:
+        """Se a TibiaData estava fora do ar na coleta de eventos, a criatura e o chefe do dia ficaram sem registro.
+        Tenta de novo a cada 15 minutos até conseguir (poucas requisições), sem segurar as outras coletas."""
+        if await self.redis.get("seismo:job:events:day") != day.isoformat() or await self.redis.get("seismo:boosted:retry"):
+            return False
+        async with self.pool.connection() as conn:
+            cur = await conn.execute(
+                "SELECT 1 FROM daily_boosted WHERE day = %s AND creature IS NOT NULL AND boss IS NOT NULL", (day,))
+            if await cur.fetchone():
+                return False
+        await self.redis.set("seismo:boosted:retry", "1", ex=900)
+        log.info("destaques do dia %s ainda sem registro; tentando de novo", day)
+        await self.job_events(day)
+        return True
 
     # ---------- raids (sem requisições: usa as kill statistics já gravadas) ----------
     async def job_raids(self, day: date) -> int:
