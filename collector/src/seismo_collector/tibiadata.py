@@ -124,7 +124,7 @@ class TibiaData:
         return data.get("guilds") or {}
 
     async def character(self, name: str) -> dict[str, Any]:
-        # a TibiaData responde 502 para personagem inexistente: uma tentativa extra basta
+        # personagem inexistente vem como 404 (NotFound) na v5; uma tentativa extra basta para falhas passageiras
         data = await self.get(f"character/{quote(name)}", max_retries=1)
         return (data.get("character") or {}).get("character") or {}
 

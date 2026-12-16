@@ -5,6 +5,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+### Changed
+
+- The collector uses TibiaData API v5 (v4 is deprecated on 2026-12-31). Same endpoints and fields; a missing
+  character now answers 404 instead of 502.
+
 ### Fixed
 
 - When TibiaData is down during the daily events collection, the day's boosted creature and boss are retried every
