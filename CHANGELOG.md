@@ -15,6 +15,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
   TibiaData, without a restart (`SEISMO_CONTACT` in `.env` is the fallback while it is empty). `SEISMO_PUBLIC_CONTACT`
   is gone.
 
+### Fixed
+
+- The admin API routes no longer appear in the public API documentation (`/api/docs`, `/api/openapi.json`).
+
 ## [0.7.0] - 2026-12-17
 
 Off-site backup.
