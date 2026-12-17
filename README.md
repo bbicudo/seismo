@@ -147,6 +147,7 @@ Everything runs with Docker Compose. Images are multi-arch (`linux/amd64` and `l
 sudo infra/scripts/bootstrap-docker.sh    # installs Docker (Ubuntu 24.04)
 infra/scripts/init-env.sh                 # creates .env and the internal Postgres password
 infra/scripts/seismo.sh admin-user <name> # login for the /admin area
+# www.<domain> redirects to the domain; old addresses go in infra/caddy/redirects.caddy (see the .example)
 docker compose up -d --build
 infra/scripts/seismo.sh resume            # the collector starts paused
 infra/scripts/seismo.sh status
