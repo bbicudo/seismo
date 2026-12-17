@@ -1056,7 +1056,7 @@ async def admin_flags(response: Response):
     paused = (await app.state.redis.get("seismo:paused")) == "1"
     return {
         "collector_paused": paused,
-        "flags": [{**f, "enabled": rows[f["key"]]["enabled"] if f["key"] in rows else True,
+        "flags": [{**f, "enabled": rows[f["key"]]["enabled"] if f["key"] in rows else DEFAULTS[f["key"]],
                    "updated_at": rows[f["key"]]["updated_at"] if f["key"] in rows else None} for f in FLAGS],
     }
 

@@ -56,6 +56,10 @@ FLAGS: list[dict] = [
      "help": "Na lista de mundos, filtro por BattlEye green (desde o lançamento) ou yellow (adicionado depois)."},
     {"key": "traffic_count", "group": "site", "label": "Contagem de visitas",
      "help": "Conta páginas vistas e visitas por dia, só os totais (sem cookie, IP ou dado por visitante), para o relatório mensal do programa de fansites da CipSoft. Os números aparecem no /admin."},
+    {"key": "traffic_uniques", "group": "site", "label": "Visitantes únicos",
+     "help": "Conta quantos visitantes diferentes vieram no dia e no mês, só o total. Cada visitante vira um código embaralhado que muda todo dia (e outro todo mês) e não é gravado: o Redis só estima quantos códigos diferentes passaram."},
+    {"key": "traffic_report_email", "group": "site", "label": "Envio automático do relatório mensal", "default": False,
+     "help": "Todo mês, no dia configurado, envia por e-mail o relatório de tráfego do mês anterior (para a CipSoft, por padrão). Precisa do e-mail de envio configurado nos parâmetros e da senha gravada no servidor (seismo.sh smtp-password). Desligado por padrão."},
     {"key": "ui_beta_badge", "group": "site", "label": "Selo \"beta\" no topo",
      "help": "Mostra o selo \"beta\" ao lado do nome do site. Desligue quando o site sair do beta."},
     {"key": "ui_mobile_cards", "group": "site", "label": "Tabelas em cartões no celular",
@@ -70,4 +74,4 @@ FLAGS: list[dict] = [
     {"key": "collect_events", "group": "coleta", "label": "Eventos e destaques",
      "help": "Notícias de evento, calendário comunitário e criatura/chefe do dia."},
 ]
-DEFAULTS = {f["key"]: True for f in FLAGS}
+DEFAULTS = {f["key"]: f.get("default", True) for f in FLAGS}
