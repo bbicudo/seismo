@@ -18,6 +18,13 @@ const CONTENT = {
       "Privacidade vem primeiro: não guardamos horários de login de ninguém, os mapas de calor são só agregados e qualquer dono de personagem pode sair do site pelo opt-out.",
       "O Seismo é um projeto de fã, sem fins lucrativos e sem anúncios, e não tem ligação com a CipSoft GmbH. Tibia é um jogo da CipSoft GmbH, e todo o conteúdo do site oficial do Tibia e tudo o que a CipSoft fornece, como as imagens do jogo, tem copyright da CipSoft GmbH.",
     ],
+    sources: "Fontes e créditos",
+    source_list: [
+      ["TibiaData", "https://tibiadata.com", "personagens, mundos, guilds, casas, criaturas e kill statistics (lidos do tibia.com)."],
+      ["TibiaWiki", "https://tibia.fandom.com", "monstros, fraquezas, áreas de caça, raids, itens e imagens, sob licença CC BY-SA."],
+      ["TibiaPal", "https://tibiapal.com/hunting", "hunts testadas, levels, exp, loot e vídeos, por Kusnier, usados com permissão."],
+      ["TibiaMaps", "https://tibiamaps.io", "mapa do jogo; o mapa em si tem copyright da CipSoft GmbH."],
+    ],
     links: [["privacy", "Política de privacidade"], ["opt-out", "Tirar meu personagem do Seismo"]],
     code: "Código aberto:",
     contact: "Contato",
@@ -34,6 +41,13 @@ const CONTENT = {
       "Everything updates by itself, with nobody typing anything in. Data comes from the community API TibiaData, which reads tibia.com.",
       "Privacy comes first: we store nobody's login times, heatmaps are aggregates only, and any character owner can leave the site through the opt-out.",
       "Seismo is a non-profit fan project with no ads and is not affiliated with CipSoft GmbH. Tibia is made by CipSoft GmbH, and all content from the official Tibia website and everything provided by CipSoft, such as the game graphics, is copyrighted by CipSoft GmbH.",
+    ],
+    sources: "Sources and credits",
+    source_list: [
+      ["TibiaData", "https://tibiadata.com", "characters, worlds, guilds, houses, creatures and kill statistics (read from tibia.com)."],
+      ["TibiaWiki", "https://tibia.fandom.com", "monsters, weaknesses, hunting areas, raids, items and images, under the CC BY-SA license."],
+      ["TibiaPal", "https://tibiapal.com/hunting", "tested hunts, levels, exp, loot and videos, by Kusnier, used with permission."],
+      ["TibiaMaps", "https://tibiamaps.io", "game map; the map itself is copyrighted by CipSoft GmbH."],
     ],
     links: [["privacy", "Privacy policy"], ["opt-out", "Remove my character from Seismo"]],
     code: "Open source:",
@@ -60,6 +74,12 @@ export default async function About({ params }) {
     <section className="card" style={{ maxWidth: 820 }}>
       <h1>{c.title}</h1>
       {c.paras.map((p) => <p key={p.slice(0, 32)}>{p}</p>)}
+      <h2 style={{ marginTop: 22 }}>{c.sources}</h2>
+      <ul>
+        {c.source_list.map(([name, url, what]) => (
+          <li key={name}><a href={url} target="_blank" rel="noopener">{name}</a>: {what}</li>
+        ))}
+      </ul>
       <ul>
         {c.links.map(([href, label]) => <li key={href}><a href={`/${locale}/${href}`}>{label}</a></li>)}
       </ul>
