@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     seismo_paused: bool = True
     seismo_worlds: str = "all"
     seismo_contact: str = ""
-    tibiadata_base: str = "https://api.tibiadata.com/v4"
+    tibiadata_base: str = "https://api.tibiadata.com/v5"
     collect_interval_seconds: int = 300
     max_concurrency: int = 2
     max_rps: float = 2.0
