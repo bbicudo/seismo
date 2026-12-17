@@ -13,6 +13,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ### Changed
 
+- `www.` of the site address redirects to the site, and old addresses listed in `infra/caddy/redirects.caddy`
+  (outside git) redirect to the domain, keeping the page path.
 - `/admin` is the single source of the site and collector settings. The contact e-mail (`public_contact`) also goes in
   the collector's User-Agent to TibiaData, and the TibiaData API address, request timeout, retries and the stale
   snapshot limit are new parameters, all applied without a restart. `.env` no longer sets `SEISMO_ENV`,

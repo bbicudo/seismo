@@ -2,6 +2,7 @@
 secrets/
 infra/caddy/auth.caddy
 infra/caddy/admin.caddy
+infra/caddy/redirects.caddy
 __pycache__/
 *.pyc
 .venv/

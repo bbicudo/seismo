@@ -1,5 +1,14 @@
 # SITE_ADDRESS vem do .env (o domínio do site).
 # O Caddy emite e renova o certificado HTTPS sozinho (desafio pela porta 80).
+
+# www.dominio -> dominio
+www.{$SITE_ADDRESS} {
+	redir https://{$SITE_ADDRESS}{uri} permanent
+}
+
+# endereços antigos que só redirecionam para o domínio (redirects.caddy, fora do git; pode ficar vazio)
+import /etc/caddy/redirects.caddy
+
 {$SITE_ADDRESS} {
 	encode zstd gzip
 
