@@ -1,10 +1,10 @@
 # versões fixas; todas publicam wheels manylinux para aarch64 e x86_64
-fastapi==0.163.2
+fastapi==0.165.2
 uvicorn[standard]==0.56.0
 psycopg[binary,pool]==3.3.9
 sqlalchemy==2.1.9
 alembic==1.20.1
-redis==8.1.0
+redis==8.2.0
 pydantic==2.14.4
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 orjson==3.13.0
