@@ -148,6 +148,14 @@ infra/scripts/seismo.sh status
 
 Updates: `infra/scripts/deploy.sh` pulls from GitHub, rebuilds what changed and restarts the services.
 
+**Backups.** `infra/scripts/backup.sh` (systemd timer `seismo-backup.timer`, daily) keeps a compressed `pg_dump`
+on the server for a few days. If `/opt/seismo-backup` holds an `rclone.conf` and a `restic.pass`, it then runs
+`infra/scripts/backup-offsite.sh`: an incremental, encrypted [restic](https://restic.net) backup to any rclone remote
+(OneDrive by default, `BACKUP_OFFSITE_REPO` to change it), with the database and everything that only lives on the
+server (`.env`, Postgres password, Caddy logins, Redis, systemd units). Retention: 7 daily, 4 weekly, 12 monthly.
+Keep a copy of `restic.pass` off the server. `infra/scripts/RESTORE-OFFSITE.txt` walks through bringing the whole
+site back on a new server.
+
 ## Images
 
 GitHub Actions ([`images.yml`](.github/workflows/images.yml)) runs the tests and publishes multi-arch images to the
