@@ -64,7 +64,7 @@ class Collector:
     async def run_forever(self) -> None:
         if not await self.redis.exists(PAUSED_KEY):
             await self.redis.set(PAUSED_KEY, "1" if self.s.seismo_paused else "0")
-        log.info("coletor iniciado (%s) | UA: %s", self.s.seismo_env, self.s.user_agent)
+        log.info("coletor iniciado | UA: %s", self.s.user_agent)
         announced_pause = False
         while True:
             if await self.paused():

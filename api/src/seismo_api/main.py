@@ -138,7 +138,6 @@ async def status_payload(response: Response):
                     key=lambda e: -e["n"])
     cache(response, 15)
     return {
-        "env": settings.seismo_env,
         "errors_by": errors,
         "daily_jobs": jobs,
         "progress": progress,

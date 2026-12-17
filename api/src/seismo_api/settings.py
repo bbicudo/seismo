@@ -5,7 +5,6 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    seismo_env: str = "lab"
     postgres_host: str = "postgres"
     postgres_db: str = "seismo"
     postgres_user: str = "seismo"

@@ -11,9 +11,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ### Changed
 
-- The contact e-mail is set in one place: `public_contact` in `/admin` now also goes in the collector's User-Agent to
-  TibiaData, without a restart (`SEISMO_CONTACT` in `.env` is the fallback while it is empty). `SEISMO_PUBLIC_CONTACT`
-  is gone.
+- `/admin` is the single source of the site and collector settings. The contact e-mail (`public_contact`) also goes in
+  the collector's User-Agent to TibiaData, and the TibiaData API address, request timeout, retries and the stale
+  snapshot limit are new parameters, all applied without a restart. `.env` no longer sets `SEISMO_ENV`,
+  `SEISMO_WORLDS`, `SEISMO_CONTACT`, `SEISMO_PUBLIC_CONTACT`, `TIBIADATA_BASE`, `COLLECT_INTERVAL_SECONDS`,
+  `MAX_CONCURRENCY` or `MAX_RPS`; `SEISMO_PAUSED` only sets the state on the first start.
 
 ### Fixed
 

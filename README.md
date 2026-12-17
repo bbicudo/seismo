@@ -83,11 +83,12 @@ continuously and turns it into live statistics, maps and monthly summaries, in P
 - **About** and **Privacy** pages in both languages. The footer and the About page credit CipSoft as Tibia's maker and
   copyright owner, with links to tibia.com and cipsoft.com. About has a **Contact** section with the site owner's
   name, Tibia character and e-mail (parameters `public_name`, `public_character`, `public_contact`; empty = hidden).
-  `public_contact` is also the contact in the collector's User-Agent sent to TibiaData, picked up within 30 seconds;
-  while it is empty, the User-Agent uses `SEISMO_CONTACT` from `.env`.
+  `public_contact` is also the contact in the collector's User-Agent sent to TibiaData, picked up within 30 seconds.
 - **Admin area** (`/admin`, separate login): feature flags to turn each part of the site and each collection on or
-  off, and adjustable parameters (daily request cap, pace, privacy thresholds, SEO, thermometer, raid tuning and
-  every insight window, weight and threshold).
+  off, and adjustable parameters (daily request cap, pace, worlds, TibiaData API address, timeouts and retries,
+  privacy thresholds, SEO, thermometer, raid tuning and every insight window, weight and threshold). `/admin` is the
+  only place for these settings; `.env` keeps just what the server needs before the site starts (address, image
+  tag, Postgres memory, backup).
 - **BattlEye filter** on the world list: green (protected since launch) or yellow (added later), read from
   TibiaData's `battleye_date` (flag `filter_battleye`).
 - **Mobile cards**: on phones, wide tables (hunts, raids, guilds, houses, event impact) turn into one card per row,
