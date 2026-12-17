@@ -182,6 +182,21 @@ export default async function Admin({ searchParams }) {
               )}
             </>
           )}
+          {(d.status.stale_by || []).length > 0 && (
+            <>
+              <h3 style={{ marginTop: 16 }}>Respostas velhas descartadas hoje (UTC)</h3>
+              <p className="muted">A TibiaData devolveu uma cópia guardada (cache) de antes do server save, ou a mesma lista
+                da rodada anterior. O coletor não grava esses dados e tenta de novo depois.</p>
+              <div className="tbl"><table>
+                <thead><tr><th>Consulta</th><th className="n">Vezes</th></tr></thead>
+                <tbody>
+                  {d.status.stale_by.map((e) => (
+                    <tr key={e.kind}><td>{e.kind}</td><td className="n">{fmtNum(e.n)}</td></tr>
+                  ))}
+                </tbody>
+              </table></div>
+            </>
+          )}
           <p className="muted">
             Detalhes de guild lidos: {fmtNum(d.status.progress.guilds_read)} de {fmtNum(d.status.progress.guilds)} ·
             {" "}donos de casa lidos: {fmtNum(d.status.progress.houses_read)} de {fmtNum(d.status.progress.houses)} ·
