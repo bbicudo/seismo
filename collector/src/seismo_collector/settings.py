@@ -8,7 +8,7 @@ from . import __version__
 class Settings(BaseSettings):
     seismo_paused: bool = True
     seismo_worlds: str = "all"
-    seismo_contact: str = ""  # vem do public_contact do /admin (params.apply)
+    ua_contact: str = ""  # vem do public_contact do /admin (params.apply)
     tibiadata_base: str = "https://api.tibiadata.com/v5"
     collect_interval_seconds: int = 300
     max_concurrency: int = 2
@@ -35,7 +35,7 @@ class Settings(BaseSettings):
 
     @property
     def user_agent(self) -> str:
-        contact = f"; contact: {self.seismo_contact}" if self.seismo_contact else ""
+        contact = f"; contact: {self.ua_contact}" if self.ua_contact else ""
         return f"Seismo/{__version__} (Tibia fansite collector{contact})"
 
     @property
