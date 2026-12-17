@@ -64,6 +64,9 @@ class TibiaData:
             http2=False,
         )
 
+    def set_timeout(self, seconds: float) -> None:
+        self._client.timeout = httpx.Timeout(seconds)
+
     def set_user_agent(self, user_agent: str) -> None:
         self._client.headers["User-Agent"] = user_agent
 
