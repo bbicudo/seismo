@@ -5,7 +5,7 @@
 Seismo is a self-updating Tibia fansite that covers every game world. It collects public data
 continuously and turns it into live statistics, maps and monthly summaries, in Portuguese and English.
 
-> Open beta. Data comes from [TibiaData](https://tibiadata.com/). Tibia is a registered trademark of CipSoft GmbH;
+> Data comes from [TibiaData](https://tibiadata.com/). Tibia is a registered trademark of CipSoft GmbH;
 > Seismo is a non-profit fan project and is not affiliated with CipSoft.
 
 ## Features
@@ -92,6 +92,7 @@ continuously and turns it into live statistics, maps and monthly summaries, in P
   TibiaData's `battleye_date` (flag `filter_battleye`).
 - **Mobile cards**: on phones, wide tables (hunts, raids, guilds, houses, event impact) turn into one card per row,
   with each number labelled by its column (flag `ui_mobile_cards`).
+- **Beta badge** next to the site name, which can be turned off when the site leaves beta (flag `ui_beta_badge`).
 - **Suggest a fix**: "Found a mistake?" link in the footer and on the utils pages, with a form to pick the tool (or
   "another part of the site") and describe the mistake; suggestions show up in `/admin`, no name, e-mail or IP is
   stored and each visitor is limited per hour (flag `feedback_form`, parameter `feedback_per_hour`).
