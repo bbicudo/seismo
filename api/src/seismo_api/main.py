@@ -1215,3 +1215,8 @@ from . import feedback, insights, traffic  # noqa: E402
 app.include_router(insights.router)
 app.include_router(feedback.router)
 app.include_router(traffic.router)
+
+# as rotas administrativas não aparecem na documentação pública (/api/docs, /api/openapi.json)
+for _route in app.routes:
+    if getattr(_route, "path", "").startswith("/v1/admin"):
+        _route.include_in_schema = False
