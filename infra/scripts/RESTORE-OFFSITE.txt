@@ -1,0 +1,36 @@
+Seismo: como subir o site inteiro a partir do backup externo (restic)
+
+Precisa de: um servidor Linux com Docker, o rclone.conf do remoto (ou um token novo de "rclone authorize")
+e a senha do repositório restic (restic.pass), guardada fora do servidor.
+
+1. Prepare o servidor
+   sudo apt-get install -y restic rclone git
+   git clone https://github.com/bbicudo/seismo.git /opt/seismo
+   (Docker: infra/scripts/bootstrap-docker.sh)
+
+2. Aponte para o backup
+   export RCLONE_CONFIG=/caminho/rclone.conf
+   export RESTIC_PASSWORD_FILE=/caminho/restic.pass
+   export RESTIC_REPOSITORY=rclone:onedrive:seismo-backup
+   restic snapshots                      # lista os backups (tags db e files)
+
+3. Configuração: .env, senha do Postgres, logins do Caddy, Redis e serviços do systemd
+   restic restore latest:/opt/seismo-backup/stage --tag files --target /tmp/seismo-files
+   cp -a /tmp/seismo-files/seismo/. /opt/seismo/
+   git -C /opt/seismo checkout "$(cat /tmp/seismo-files/seismo/COMMIT)"   # opcional: mesma versão do backup
+   Ajuste SITE_ADDRESS no /opt/seismo/.env se o domínio ou o IP mudou.
+   Serviços: copie /tmp/seismo-files/systemd/* para /etc/systemd/system/ e rode
+   "sudo systemctl daemon-reload && sudo systemctl enable --now seismo-backup.timer seismo-prune.timer".
+
+4. Banco
+   cd /opt/seismo && docker compose up -d postgres redis
+   restic dump latest --tag db /seismo-db.dump > /tmp/seismo-db.dump
+   CONFIRM=sim infra/scripts/restore.sh /tmp/seismo-db.dump
+
+5. Redis (opcional: marcas de login e contadores de curto prazo; o site funciona sem)
+   docker compose stop redis
+   docker compose cp /tmp/seismo-files/redis-dump.rdb redis:/data/dump.rdb
+   (com appendonly ligado, apague /data/appendonlydir antes de subir para o Redis ler o dump.rdb)
+
+6. Suba tudo
+   infra/scripts/deploy.sh

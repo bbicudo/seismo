@@ -5,6 +5,13 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+### Added
+
+- **Off-site backup**: after the daily local dump, an incremental, encrypted restic backup to an rclone remote
+  (OneDrive) with the database and the server-only configuration (`.env`, Postgres password, Caddy logins, Redis,
+  systemd units), kept 7 days, 4 weeks and 12 months, plus a step-by-step guide to restore the whole site elsewhere
+  (`infra/scripts/RESTORE-OFFSITE.txt`).
+
 ## [0.6.0] - 2026-12-17
 
 ### Added

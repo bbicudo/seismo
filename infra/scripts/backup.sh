@@ -23,3 +23,6 @@ echo "backup: $OUT ($(du -h "$OUT" | cut -f1))"
 
 find "$DIR" -maxdepth 1 -name 'seismo-*.dump' -mtime +"$KEEP" -print -delete
 find "$DIR" -maxdepth 1 -name '.seismo-*.partial' -mmin +120 -delete
+
+# cópia externa (restic + rclone), se configurada no servidor
+"$(dirname "$0")/backup-offsite.sh"
