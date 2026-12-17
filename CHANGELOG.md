@@ -5,15 +5,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
-### Changed
-
-- The collector uses TibiaData API v5 (v4 is deprecated on 2026-12-31). Same endpoints and fields; a missing
-  character now answers 404 instead of 502.
-
-### Fixed
-
-- When TibiaData is down during the daily events collection, the day's boosted creature and boss are retried every
-  15 minutes instead of staying empty for the whole day.
+## [0.6.0] - 2026-12-17
 
 ### Added
 
@@ -27,6 +19,13 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 - The footer and the About page state that Tibia is made by CipSoft and that its content and game graphics are
   copyrighted by CipSoft GmbH, with links to tibia.com and cipsoft.com.
+- The collector uses TibiaData API v5 (v4 is deprecated on 2026-12-31). Same endpoints and fields; a missing
+  character now answers 404 instead of 502.
+
+### Fixed
+
+- When TibiaData is down during the daily events collection, the day's boosted creature and boss are retried every
+  15 minutes instead of staying empty for the whole day.
 
 ## [0.5.0] - 2026-11-23
 
@@ -147,7 +146,8 @@ First tagged version: the open beta.
 - **Project**: AGPL-3.0 license, code of conduct, contributing guide, security policy, issue and PR templates,
   Dependabot.
 
-[Unreleased]: https://github.com/bbicudo/seismo/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/bbicudo/seismo/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/bbicudo/seismo/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/bbicudo/seismo/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/bbicudo/seismo/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/bbicudo/seismo/compare/v0.2.0...v0.3.0
