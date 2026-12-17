@@ -16,7 +16,7 @@ async function contact() {
     const r = await fetch(`${API}/v1/params`, { cache: "no-store" });
     if (r.ok) { const p = await r.json(); if (p.public_contact) return p.public_contact; }
   } catch {}
-  return process.env.PUBLIC_CONTACT || "";
+  return "";
 }
 
 const CONTENT = {
