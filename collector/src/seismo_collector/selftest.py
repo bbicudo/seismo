@@ -9,6 +9,7 @@ from .logic import (
     activity_counts, cycle_slot, decode_player, diff_snapshots, encode_player, game_day, level_band, server_save_of,
     split_minutes,
 )
+from .report import previous_month
 from .tibiadata import fetched_at
 
 
@@ -76,6 +77,9 @@ def main() -> None:
     assert fetched_at({"information": {"timestamp": "2026-12-17T08:55:00Z"}}) == utc(2026, 12, 17, 8, 55)
     assert fetched_at({"information": {}}) is None and fetched_at({}) is None
     assert fetched_at({"information": {"timestamp": "ontem"}}) is None
+    # relatório mensal: sempre o mês anterior, inclusive na virada do ano
+    assert previous_month(date(2027, 1, 2)) == date(2026, 12, 1)
+    assert previous_month(date(2026, 3, 31)) == date(2026, 2, 1)
     print("selftest ok")
 
 

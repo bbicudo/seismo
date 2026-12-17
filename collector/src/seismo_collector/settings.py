@@ -26,6 +26,15 @@ class Settings(BaseSettings):
     # a leitura de donos de casa e de membros de guild se ajusta para o total não passar disso.
     daily_request_cap: int = 34000
     retention_days: int = 400  # minutos diários por personagem
+    # relatório mensal de tráfego (parâmetros do /admin; a senha fica em secrets/smtp_password)
+    site_address: str = ""  # do .env (o mesmo endereço do Caddy), para o link no relatório
+    report_day: int = 2
+    report_to: str = "fansites@tibia.com"
+    report_cc: str = ""
+    report_name: str = ""
+    smtp_host: str = "smtp.zoho.com"
+    smtp_port: int = 465
+    smtp_user: str = ""
     stale_retry_minutes: int = 15  # nova tentativa quando a TibiaData devolve dados de antes do server save
 
     postgres_host: str = "postgres"

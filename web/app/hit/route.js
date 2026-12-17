@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 
 // Recebe o aviso de página vista que o navegador manda (sendBeacon) e repassa só os totais para a API.
-// O endereço vira um hash diário, usado só para limitar abusos por hora; nada é gravado por visitante.
+// O endereço vira dois códigos embaralhados, um que muda todo dia e outro todo mês. Servem para limitar abusos
+// por hora e para contar visitantes únicos (o Redis só estima quantos códigos diferentes passaram); nada é gravado.
 export const dynamic = "force-dynamic";
 
 const API = process.env.API_INTERNAL_URL || "http://api:8000";
@@ -15,12 +16,15 @@ export async function POST(req) {
     visit = JSON.parse((await req.text()) || "{}").v === 1;
   } catch {}
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("x-real-ip") || "desconhecido";
-  const client = createHash("sha256").update(`${ip}|${new Date().toISOString().slice(0, 10)}`).digest("hex").slice(0, 32);
+  const today = new Date().toISOString().slice(0, 10);
+  const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 32);
+  const client = hash(`${ip}|${today}`);
+  const monthly = hash(`${ip}|${today.slice(0, 7)}|m`);
   try {
     await fetch(`${API}/v1/admin/traffic/hit`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ client, visit }),
+      body: JSON.stringify({ client, monthly, visit }),
       cache: "no-store",
     });
   } catch {}

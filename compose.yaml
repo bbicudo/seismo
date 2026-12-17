@@ -82,7 +82,7 @@ services:
     <<: *app
     image: ${REGISTRY:-local}/seismo-collector:${SEISMO_TAG:-dev}
     build: { context: ./collector }
-    secrets: [postgres_password]
+    secrets: [postgres_password, smtp_password]
     depends_on:
       migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
@@ -155,3 +155,5 @@ volumes:
 secrets:
   postgres_password:
     file: ./secrets/postgres_password   # gerado no servidor por infra/scripts/init-env.sh
+  smtp_password:
+    file: ./secrets/smtp_password       # senha do e-mail do relatório mensal: infra/scripts/seismo.sh smtp-password

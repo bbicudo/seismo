@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 from psycopg_pool import AsyncConnectionPool
 from redis.asyncio import Redis
 
-from . import events, hunts, params, raids
+from . import events, hunts, params, raids, report
 from .logic import game_day, server_save_of
 from .privacy import Optouts, process_queue
 from .settings import Settings
@@ -137,6 +137,8 @@ class DailyJobs:
                     return True
                 await self.record(job, day, items, time.monotonic() - t0)
                 return True
+        if await report.tick(self.pool, self.redis, self.s, flags.get("traffic_report_email", False)):
+            return True
         if flags.get("collect_events", True) and await self.retry_boosted(day):
             return True
         if flags.get("collect_guilds", True) and await self.guild_details_batch(day):

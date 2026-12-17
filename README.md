@@ -101,6 +101,12 @@ continuously and turns it into live statistics, maps and monthly summaries, in P
   stored and each visitor is limited per hour (flag `feedback_form`, parameter `feedback_per_hour`).
 - **Visit count**: page views and visits per day, totals only (no cookie, IP or per-visitor data), shown per month in
   `/admin` for the monthly traffic report of the CipSoft fansite programme (flag `traffic_count`).
+- **Unique visitors** per day and month, counted with a Redis HyperLogLog of scrambled codes that change every day
+  (and every month) and are never stored (flag `traffic_uniques`).
+- **Monthly traffic report**: `/admin` shows the ready-to-send text for last month and can send a test to yourself.
+  With flag `traffic_report_email` (off by default), the collector e-mails it every month on the configured day
+  (parameters `report_day`, `report_to`, `report_cc`, `report_name`, `smtp_host`, `smtp_port`, `smtp_user`); the
+  e-mail password lives only on the server (`infra/scripts/seismo.sh smtp-password`).
 - **SEO**: sitemap, robots, canonical and pt/en alternate links, and a preview image for every page.
 - **Daily request cap** (34k by default) that keeps the load on TibiaData predictable.
 - **Stale data guard**: every TibiaData response says when it read tibia.com. Daily data read before the server save
@@ -150,6 +156,7 @@ Everything runs with Docker Compose. Images are multi-arch (`linux/amd64` and `l
 sudo infra/scripts/bootstrap-docker.sh    # installs Docker (Ubuntu 24.04)
 infra/scripts/init-env.sh                 # creates .env and the internal Postgres password
 infra/scripts/seismo.sh admin-user <name> # login for the /admin area
+infra/scripts/seismo.sh smtp-password     # password of the e-mail account that sends the monthly report
 # www.<domain> redirects to the domain; old addresses go in infra/caddy/redirects.caddy (see the .example)
 docker compose up -d --build
 infra/scripts/seismo.sh resume            # the collector starts paused

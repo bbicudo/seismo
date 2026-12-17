@@ -15,6 +15,9 @@ if [ ! -s secrets/postgres_password ]; then
   echo "senha do Postgres gerada em secrets/postgres_password"
 fi
 
+# senha do e-mail do relatório mensal: começa vazia (o envio fica desligado até gravar com seismo.sh smtp-password)
+[ -f secrets/smtp_password ] || { umask 022; : > secrets/smtp_password; chmod 0644 secrets/smtp_password; }
+
 [ -f infra/caddy/auth.caddy ] || echo "AVISO: falta infra/caddy/auth.caddy. Crie com: infra/scripts/seismo.sh lab-user <nome>"
 # sem login definido, a área /admin fica bloqueada (o Caddy precisa que o arquivo exista)
 [ -f infra/caddy/admin.caddy ] || printf 'respond "Defina o login com: infra/scripts/seismo.sh admin-user <nome>" 403

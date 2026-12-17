@@ -5,6 +5,15 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+### Added
+
+- **Unique visitors** per day and month in `/admin`, counted without storing anything about visitors (flag
+  `traffic_uniques`). The privacy page explains how.
+- **Monthly traffic report** for the CipSoft fansite programme: `/admin` shows the text for last month, can send a
+  test to yourself and, with flag `traffic_report_email` (off by default), the collector e-mails it every month on
+  the configured day. Recipient, copy, day, sender and signature are `/admin` parameters; the e-mail password is set
+  on the server with `seismo.sh smtp-password`. Each month is sent once, with up to 5 hourly retries.
+
 ## [0.8.0] - 2026-12-17
 
 Own domain (seismo.com.br) and out of beta.
