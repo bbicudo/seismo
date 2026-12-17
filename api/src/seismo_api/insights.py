@@ -145,10 +145,13 @@ def score_worlds(raw: dict, window: int, weights: dict) -> dict:
                 num += p * wgt
                 den += wgt
         o["score"] = round(num / den * 100) if ready and den > 0 else None
+        # posição em cada sinal (0 a 100), para a explicação "como chegamos a este número"
+        o["parts"] = {k: (round(ranks[k][o["name"]] * 100, 1) if ranks[k][o["name"]] is not None else None)
+                      for k in parts}
     scored = sorted((o for o in out if o["score"] is not None), key=lambda o: -o["score"])
     for i, o in enumerate(scored, 1):
         o["rank"] = i
-    return {"window": window, "ready": ready, "days_collected": round(have_days, 1),
+    return {"window": window, "ready": ready, "weights": weights, "days_collected": round(have_days, 1),
             "days_needed": 2 * window, "total": len(scored), "worlds": out}
 
 
@@ -182,7 +185,8 @@ async def world_summary(name: str, response: Response):
     if (await m.flags()).get("page_health_index", True):
         h = await health_all()
         mine = next((x for x in h["worlds"] if x["name"] == w["name"]), None)
-        health = {**{k: h[k] for k in ("window", "ready", "days_collected", "days_needed", "total")}, **(mine or {})}
+        health = {**{k: h[k] for k in ("window", "ready", "weights", "days_collected", "days_needed", "total")},
+                  **(mine or {})}
     wid = w.pop("id")
     m.cache(response, 60)
     return {**w, "record": record[0] if record else None, "collecting_since": since[0]["since"], "health": health}
