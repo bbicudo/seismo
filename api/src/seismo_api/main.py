@@ -1215,7 +1215,15 @@ app.include_router(insights.router)
 app.include_router(feedback.router)
 app.include_router(traffic.router)
 
-# as rotas administrativas não aparecem na documentação pública (/api/docs, /api/openapi.json)
-for _route in app.routes:
-    if getattr(_route, "path", "").startswith("/v1/admin"):
-        _route.include_in_schema = False
+# as rotas administrativas não aparecem na documentação pública (/api/docs, /api/openapi.json).
+# Filtra o esquema pronto: vale também para as rotas que vêm dos routers.
+_openapi = app.openapi
+
+
+def _public_openapi() -> dict:
+    schema = _openapi()
+    schema["paths"] = {k: v for k, v in schema["paths"].items() if not k.startswith("/v1/admin")}
+    return schema
+
+
+app.openapi = _public_openapi

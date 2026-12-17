@@ -19,7 +19,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ### Fixed
 
-- The admin API routes no longer appear in the public API documentation (`/api/docs`, `/api/openapi.json`).
+- The admin API routes no longer appear in the public API documentation (`/api/docs`, `/api/openapi.json`), including the ones from separate modules (feedback, traffic).
 
 ## [0.7.0] - 2026-12-17
 
