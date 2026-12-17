@@ -64,7 +64,7 @@ async def apply(pool: AsyncConnectionPool, redis: Redis, settings: Settings, td:
         setattr(settings, k, values[k])
     for k, (attr, _) in RAIDS_KEYS.items():
         setattr(raids, attr, values[k])
-    settings.seismo_contact = values[CONTACT_KEY]
+    settings.ua_contact = values[CONTACT_KEY]
     if settings.user_agent != old_ua:
         td.set_user_agent(settings.user_agent)
         log.info("User-Agent: %s", settings.user_agent)
