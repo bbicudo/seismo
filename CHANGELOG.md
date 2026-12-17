@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-17
+
+Own domain (seismo.com.br) and out of beta.
+
 ### Added
 
 - Flag `ui_beta_badge` to show or hide the "beta" badge next to the site name.
@@ -20,6 +24,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
   snapshot limit are new parameters, all applied without a restart. `.env` no longer sets `SEISMO_ENV`,
   `SEISMO_WORLDS`, `SEISMO_CONTACT`, `SEISMO_PUBLIC_CONTACT`, `TIBIADATA_BASE`, `COLLECT_INTERVAL_SECONDS`,
   `MAX_CONCURRENCY` or `MAX_RPS`; `SEISMO_PAUSED` only sets the state on the first start.
+- Dependencies updated: FastAPI 0.165, uvicorn 0.56, httpx 0.29, redis-py 8.2, psycopg 3.3.10, pydantic 2.14.4,
+  pydantic-settings 2.16.4, Node 26.14 and PostgreSQL 16.16.
 
 ### Fixed
 
@@ -28,7 +34,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
   are discarded and fetched again every `stale_retry_minutes` (new parameter, 15 by default), and raids wait for
   them; an online list identical to the previous round's is skipped instead of counted. Discarded responses are
   listed in `/admin`.
-- The admin API routes no longer appear in the public API documentation (`/api/docs`, `/api/openapi.json`), including the ones from separate modules (feedback, traffic).
+- The admin API routes no longer appear in the public API documentation (`/api/docs`, `/api/openapi.json`),
+  including the ones from separate modules (feedback, traffic).
 
 ## [0.7.0] - 2026-12-17
 
@@ -182,7 +189,8 @@ First tagged version: the open beta.
 - **Project**: AGPL-3.0 license, code of conduct, contributing guide, security policy, issue and PR templates,
   Dependabot.
 
-[Unreleased]: https://github.com/bbicudo/seismo/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/bbicudo/seismo/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/bbicudo/seismo/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/bbicudo/seismo/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bbicudo/seismo/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/bbicudo/seismo/compare/v0.4.0...v0.5.0
