@@ -23,6 +23,8 @@ SETTINGS_KEYS = {
     "daily_request_cap": int, "collect_interval_seconds": int, "max_concurrency": int, "max_rps": float,
     "guild_refresh_days": int, "house_detail_daily_budget": int, "seismo_worlds": str, "retention_days": int,
 }
+# public_contact (o e-mail do Sobre) também vai no User-Agent; vazio = vale o SEISMO_CONTACT do .env
+CONTACT_KEY = "public_contact"
 RAIDS_KEYS = {"raids_rare_fraction": ("RARE_FRACTION", float), "raids_local_daily": ("LOCAL_DAILY", float),
               "raids_local_min_days": ("LOCAL_MIN_DAYS", int)}
 
@@ -35,12 +37,17 @@ async def apply(pool: AsyncConnectionPool, redis: Redis, settings: Settings, td:
     _state["at"] = time.monotonic()
     if _state["base"] is None:  # valores do .env / padrão, para voltar a eles quando o admin limpar
         _state["base"] = {k: getattr(settings, k) for k in SETTINGS_KEYS} | \
-                         {k: getattr(raids, attr) for k, (attr, _) in RAIDS_KEYS.items()}
+                         {k: getattr(raids, attr) for k, (attr, _) in RAIDS_KEYS.items()} | \
+                         {CONTACT_KEY: settings.seismo_contact}
     async with pool.connection() as conn:
         cur = await conn.execute("SELECT key, value FROM app_settings")
         stored = {k: v for k, v in await cur.fetchall()}
     values = dict(_state["base"])
     for k, v in stored.items():
+        if k == CONTACT_KEY:
+            if isinstance(v, str) and v.strip():
+                values[k] = v.strip()
+            continue
         typ = SETTINGS_KEYS.get(k) or (RAIDS_KEYS[k][1] if k in RAIDS_KEYS else None)
         if typ is None:
             continue
@@ -49,11 +56,15 @@ async def apply(pool: AsyncConnectionPool, redis: Redis, settings: Settings, td:
         except (TypeError, ValueError):
             log.warning("parâmetro %s com valor inválido: %r", k, v)
 
-    old_conc, old_rps = settings.max_concurrency, settings.max_rps
+    old_conc, old_rps, old_ua = settings.max_concurrency, settings.max_rps, settings.user_agent
     for k in SETTINGS_KEYS:
         setattr(settings, k, values[k])
     for k, (attr, _) in RAIDS_KEYS.items():
         setattr(raids, attr, values[k])
+    settings.seismo_contact = values[CONTACT_KEY]
+    if settings.user_agent != old_ua:
+        td.set_user_agent(settings.user_agent)
+        log.info("User-Agent: %s", settings.user_agent)
     if settings.max_concurrency != old_conc:
         td._sem = asyncio.Semaphore(settings.max_concurrency)
         log.info("pedidos simultâneos: %d", settings.max_concurrency)
