@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-17
+
+Off-site backup.
+
 ### Added
 
 - **Off-site backup**: after the daily local dump, an incremental, encrypted restic backup to an rclone remote
@@ -153,7 +157,8 @@ First tagged version: the open beta.
 - **Project**: AGPL-3.0 license, code of conduct, contributing guide, security policy, issue and PR templates,
   Dependabot.
 
-[Unreleased]: https://github.com/bbicudo/seismo/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/bbicudo/seismo/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/bbicudo/seismo/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bbicudo/seismo/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/bbicudo/seismo/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/bbicudo/seismo/compare/v0.3.0...v0.4.0
