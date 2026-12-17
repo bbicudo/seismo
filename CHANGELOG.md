@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+### Changed
+
+- The contact e-mail is set in one place: `public_contact` in `/admin` now also goes in the collector's User-Agent to
+  TibiaData, without a restart (`SEISMO_CONTACT` in `.env` is the fallback while it is empty). `SEISMO_PUBLIC_CONTACT`
+  is gone.
+
 ## [0.7.0] - 2026-12-17
 
 Off-site backup.

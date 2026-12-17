@@ -83,6 +83,8 @@ continuously and turns it into live statistics, maps and monthly summaries, in P
 - **About** and **Privacy** pages in both languages. The footer and the About page credit CipSoft as Tibia's maker and
   copyright owner, with links to tibia.com and cipsoft.com. About has a **Contact** section with the site owner's
   name, Tibia character and e-mail (parameters `public_name`, `public_character`, `public_contact`; empty = hidden).
+  `public_contact` is also the contact in the collector's User-Agent sent to TibiaData, picked up within 30 seconds;
+  while it is empty, the User-Agent uses `SEISMO_CONTACT` from `.env`.
 - **Admin area** (`/admin`, separate login): feature flags to turn each part of the site and each collection on or
   off, and adjustable parameters (daily request cap, pace, privacy thresholds, SEO, thermometer, raid tuning and
   every insight window, weight and threshold).
