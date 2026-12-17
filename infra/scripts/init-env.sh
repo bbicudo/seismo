@@ -20,6 +20,9 @@ fi
 [ -f infra/caddy/admin.caddy ] || printf 'respond "Defina o login com: infra/scripts/seismo.sh admin-user <nome>" 403
 ' > infra/caddy/admin.caddy
 
+# endereços antigos que redirecionam para o domínio (veja infra/caddy/redirects.caddy.example)
+[ -f infra/caddy/redirects.caddy ] || printf '# sem redirecionamentos\n' > infra/caddy/redirects.caddy
+
 BACKUP_DIR=$(grep -E '^BACKUP_DIR=' .env | cut -d= -f2 | cut -d' ' -f1)
 sudo install -d -m 0750 -o "$(id -u)" -g "$(id -g)" "${BACKUP_DIR:-/var/backups/seismo}"
 echo "pasta de backup: ${BACKUP_DIR:-/var/backups/seismo}"

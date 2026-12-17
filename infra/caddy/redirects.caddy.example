@@ -1,0 +1,5 @@
+# Copie para redirects.caddy (fora do git). Cada endereço antigo manda os visitantes para o domínio,
+# mantendo o caminho da página. O Caddy emite o certificado de cada um sozinho.
+antigo.example.com {
+	redir https://seismo.example.com{uri} permanent
+}
