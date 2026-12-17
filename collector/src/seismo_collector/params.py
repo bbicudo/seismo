@@ -23,6 +23,7 @@ SETTINGS_KEYS = {
     "daily_request_cap": int, "collect_interval_seconds": int, "max_concurrency": int, "max_rps": float,
     "guild_refresh_days": int, "house_detail_daily_budget": int, "seismo_worlds": str, "retention_days": int,
     "tibiadata_base": str, "request_timeout": float, "max_retries": int, "stale_after_seconds": int,
+    "boosted_retry_minutes": int,
 }
 # public_contact (o e-mail do Sobre) também vai no User-Agent; vazio = User-Agent sem contato
 CONTACT_KEY = "public_contact"

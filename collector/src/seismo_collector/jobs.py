@@ -145,17 +145,22 @@ class DailyJobs:
         return await events.collect(self.pool, self.td, self.call, day, self.s.user_agent)
 
     async def retry_boosted(self, day: date) -> bool:
-        """Se a TibiaData estava fora do ar na coleta de eventos, a criatura e o chefe do dia ficaram sem registro.
-        Tenta de novo a cada 15 minutos até conseguir (poucas requisições), sem segurar as outras coletas."""
+        """A criatura e o chefe do dia ficam sem registro se a TibiaData estava fora do ar na coleta de eventos, e
+        ficam iguais aos de ontem se ela ainda servia o cache de antes do server save. Nos dois casos, tenta de novo
+        a cada boosted_retry_minutes até mudar (poucas requisições), sem segurar as outras coletas."""
         if await self.redis.get("seismo:job:events:day") != day.isoformat() or await self.redis.get("seismo:boosted:retry"):
             return False
         async with self.pool.connection() as conn:
-            cur = await conn.execute(
-                "SELECT 1 FROM daily_boosted WHERE day = %s AND creature IS NOT NULL AND boss IS NOT NULL", (day,))
-            if await cur.fetchone():
-                return False
-        await self.redis.set("seismo:boosted:retry", "1", ex=900)
-        log.info("destaques do dia %s ainda sem registro; tentando de novo", day)
+            cur = await conn.execute("SELECT day, creature, boss FROM daily_boosted WHERE day IN (%s, %s)",
+                                     (day, day - timedelta(days=1)))
+            got = {r[0]: (r[1], r[2]) for r in await cur.fetchall()}
+        today, yesterday = got.get(day, (None, None)), got.get(day - timedelta(days=1), (None, None))
+        missing = None in today
+        stale = not missing and (today[0] == yesterday[0] or today[1] == yesterday[1])
+        if not missing and not stale:
+            return False
+        await self.redis.set("seismo:boosted:retry", "1", ex=self.s.boosted_retry_minutes * 60)
+        log.info("destaques do dia %s %s; tentando de novo", day, "ainda sem registro" if missing else "iguais aos de ontem")
         await self.job_events(day)
         return True
 

@@ -42,6 +42,9 @@ PARAMS: list[dict] = [
     {"key": "stale_after_seconds", "group": "Limites da coleta", "applies": "coletor", "type": "int",
      "default": 900, "min": 300, "max": 3600, "label": "Foto velha demais (segundos)",
      "help": "Se a última foto boa de um mundo for mais velha que isso, o tempo entre as duas não conta como minutos online."},
+    {"key": "boosted_retry_minutes", "group": "Limites da coleta", "applies": "coletor", "type": "int",
+     "default": 15, "min": 5, "max": 120, "label": "Nova leitura dos destaques do dia (minutos)",
+     "help": "Se a criatura e o chefe em destaque faltarem ou vierem iguais aos de ontem (cache da TibiaData logo depois do server save), lê de novo nesse intervalo até mudarem."},
     # sugestões de correção
     {"key": "feedback_per_hour", "group": "Sugestões de correção", "applies": "site", "type": "int",
      "default": 5, "min": 1, "max": 50, "label": "Envios por hora de cada visitante",
