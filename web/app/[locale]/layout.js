@@ -60,7 +60,7 @@ export default async function LocaleLayout({ children, params }) {
               <img src="/seismograph.gif" alt="" width="44" height="44" className="logo" />
               <b>Seismo</b><small>{t.tagline}</small>
             </a>
-            <span className="lab">{t.lab}</span>
+            {on(f, "ui_beta_badge") && <span className="lab">{t.lab}</span>}
             <nav className="main" aria-label="Seismo">
               <a href={`/${locale}`}>{t.nav_worlds}</a>
               {on(f, "page_events") && <a href={`/${locale}/events`}>{t.nav_events}</a>}

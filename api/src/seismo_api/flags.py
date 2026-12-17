@@ -54,6 +54,8 @@ FLAGS: list[dict] = [
      "help": "Na lista de mundos, filtro por BattlEye green (desde o lançamento) ou yellow (adicionado depois)."},
     {"key": "traffic_count", "group": "site", "label": "Contagem de visitas",
      "help": "Conta páginas vistas e visitas por dia, só os totais (sem cookie, IP ou dado por visitante), para o relatório mensal do programa de fansites da CipSoft. Os números aparecem no /admin."},
+    {"key": "ui_beta_badge", "group": "site", "label": "Selo \"beta\" no topo",
+     "help": "Mostra o selo \"beta\" ao lado do nome do site. Desligue quando o site sair do beta."},
     {"key": "ui_mobile_cards", "group": "site", "label": "Tabelas em cartões no celular",
      "help": "No celular, as tabelas largas (hunts, raids, guilds, casas, impacto dos eventos) viram um cartão por linha. Desligado, ficam como tabela com rolagem lateral."},
     # coletas (desligar economiza requisições à TibiaData)
