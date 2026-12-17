@@ -61,7 +61,8 @@ def parse_window(text: str, published: date) -> list[date]:
     return [start + timedelta(days=i) for i in range((end - start).days)]
 
 
-async def collect(pool: AsyncConnectionPool, td: TibiaData, call, today: date, user_agent: str) -> int:
+async def collect(pool: AsyncConnectionPool, td: TibiaData, call, today: date, user_agent: str,
+                  after: datetime | None = None) -> int:
     rows: list[tuple] = []
 
     # 1) notícias recentes do tibia.com com double ou rapid respawn
@@ -101,8 +102,9 @@ async def collect(pool: AsyncConnectionPool, td: TibiaData, call, today: date, u
     # 3) criatura e chefe em destaque hoje
     boosted_creature = boosted_boss = None
     try:
-        boosted_creature = ((await call(td.get, "creatures")).get("creatures") or {}).get("boosted", {}).get("name")
-        boosted_boss = ((await call(td.get, "boostablebosses")).get("boostable_bosses") or {}).get("boosted", {}).get("name")
+        # com `after`, uma cópia de antes do server save é recusada (Stale) e o destaque fica para a nova tentativa
+        boosted_creature = ((await call(td.get, "creatures", None, after)).get("creatures") or {}).get("boosted", {}).get("name")
+        boosted_boss = ((await call(td.get, "boostablebosses", None, after)).get("boostable_bosses") or {}).get("boosted", {}).get("name")
     except Exception as exc:  # noqa: BLE001
         log.warning("destaques do dia indisponíveis: %s", exc)
 

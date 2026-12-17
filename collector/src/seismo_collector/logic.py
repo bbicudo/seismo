@@ -1,7 +1,7 @@
 """Regras puras do coletor (sem rede, sem banco). Testadas em selftest.py."""
 
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -22,6 +22,11 @@ def game_day(ts: datetime) -> date:
     """Dia de jogo de um instante (UTC ou com fuso). Antes do server save ainda é o dia anterior."""
     local = ts.astimezone(BERLIN)
     return (local - timedelta(hours=SERVER_SAVE_HOUR)).date()
+
+
+def server_save_of(day: date) -> datetime:
+    """Instante (UTC) do server save que abre o dia de jogo `day`."""
+    return datetime.combine(day, time(SERVER_SAVE_HOUR), tzinfo=BERLIN).astimezone(timezone.utc)
 
 
 def next_server_save(ts: datetime) -> datetime:

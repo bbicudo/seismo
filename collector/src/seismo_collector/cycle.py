@@ -42,6 +42,7 @@ class Collector:
             timeout=settings.request_timeout,
             max_retries=settings.max_retries,
             on_request=self._count_request,
+            on_stale=self._count_stale,
         )
 
     async def _count_request(self, ok: bool, kind: str = "", reason: str | None = None) -> None:
@@ -56,6 +57,14 @@ class Collector:
             # detalhamento: quantos erros por tipo de consulta e motivo (ex.: "guild|404", "world|ReadTimeout")
             pipe.hincrby(f"seismo:errors_by:{day}", f"{kind or '?'}|{reason or '?'}", 1)
             pipe.expire(f"seismo:errors_by:{day}", STATS_TTL)
+        await pipe.execute()
+
+    async def _count_stale(self, kind: str) -> None:
+        """Respostas que eram cópia velha do cache da TibiaData e foram descartadas (por tipo de consulta)."""
+        key = f"seismo:stale_by:{datetime.now(timezone.utc).date().isoformat()}"
+        pipe = self.redis.pipeline(transaction=False)
+        pipe.hincrby(key, kind or "?", 1)
+        pipe.expire(key, STATS_TTL)
         await pipe.execute()
 
     async def paused(self) -> bool:
@@ -142,7 +151,14 @@ class Collector:
                 )
 
     async def collect_world(self, name: str, ids: dict[str, int], ts: datetime) -> None:
-        players = await self.td.world_online(name)
+        players, fetched = await self.td.world_online(name)
+        if fetched is not None:
+            # a mesma leitura da TibiaData da rodada anterior (cache dela): pula, para não contar minutos em dado velho
+            seen = await self.redis.getset(f"fetchedat:{name}", fetched.isoformat())
+            if seen == fetched.isoformat():
+                await self.td.stale("world")
+                log.info("%s: TibiaData devolveu a mesma lista da rodada anterior; mundo pulado nesta rodada", name)
+                return
         curr = {p["name"]: encode_player(int(p.get("level") or 0), p.get("vocation") or "None") for p in players}
         key = f"online:{name}"
         prev = await self.redis.hgetall(key)
