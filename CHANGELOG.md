@@ -21,6 +21,9 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ### Fixed
 
+- The boosted creature and boss no longer stay on the previous day's when TibiaData still serves its cache right
+  after server save: they are read again every `boosted_retry_minutes` (new parameter, 15 by default) until they
+  change.
 - The admin API routes no longer appear in the public API documentation (`/api/docs`, `/api/openapi.json`), including the ones from separate modules (feedback, traffic).
 
 ## [0.7.0] - 2026-12-17
