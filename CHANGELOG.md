@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ## [Unreleased]
 
+### Added
+
+- Flag `ui_beta_badge` to show or hide the "beta" badge next to the site name.
+
 ### Changed
 
 - The contact e-mail is set in one place: `public_contact` in `/admin` now also goes in the collector's User-Agent to
