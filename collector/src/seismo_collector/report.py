@@ -68,6 +68,10 @@ async def build(pool: AsyncConnectionPool, s: Settings, month: date) -> dict | N
     host = s.site_address or "Seismo"
     label = f"{calendar.month_name[month.month]} {month.year}"
     month_days = calendar.monthrange(month.year, month.month)[1]
+    # dias cobertos: do primeiro dia contado até o fim do mês (ou até hoje, no mês corrente),
+    # incluindo dias sem nenhuma visita; as médias usam esses dias
+    today = datetime.now(timezone.utc).date()
+    covered = max(1, (min(end, today + timedelta(days=1)) - first).days)
 
     lines = [
         "Hello CipSoft Fansite Team,",
@@ -80,12 +84,13 @@ async def build(pool: AsyncConnectionPool, s: Settings, month: date) -> dict | N
     if uniques:
         lines.append(f"- Unique visitors: {_n(uniques)}")
     lines += [
-        f"- Average per day: {_n(round(pageviews / days))} page views, {_n(round(visits / days))} visits",
+        f"- Average per day: {_n(round(pageviews / covered))} page views, {_n(round(visits / covered))} visits",
         f"- Busiest day: {_day(busiest[0])} ({_n(busiest[1])} page views)",
         "",
     ]
     if first > month:
-        lines += [f"Counting started on {_day(first)}, so this month covers {days} of {month_days} days.", ""]
+        lines += [f"Counting started on {_day(first)}, so these numbers cover {covered} of the month's {month_days} days.",
+                  ""]
     lines += [
         "The numbers are counted by Seismo itself, without cookies or personal data. A visit is the first page",
         "opened in a browser tab, and robots are not counted.",
