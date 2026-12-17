@@ -90,6 +90,19 @@ async function feedbackAction(formData) {
   redirect("/admin#sugestoes");
 }
 
+async function reportTest() {
+  "use server";
+  await fetch(`${API}/v1/admin/traffic/report/test`, { method: "POST", cache: "no-store" });
+  revalidatePath("/admin");
+  redirect("/admin#trafego");
+}
+
+function reportStatus(x) {
+  if (x.sent_at) return `enviado em ${fmtTime(x.sent_at, "pt")}`;
+  if (x.attempts > 0) return `falhou ${x.attempts}× — ${x.error || "erro desconhecido"}`;
+  return "–";
+}
+
 const FEATURE_LABEL = { hunts: "Áreas de caça", yasir: "Vender ao Yasir", site: "Outra parte do site" };
 
 async function toggle(formData) {
@@ -126,6 +139,8 @@ export default async function Admin({ searchParams }) {
   const groups = [...new Set(d.params.map((p) => p.group))];
   const site = d.flags.filter((f) => f.group === "site");
   const coleta = d.flags.filter((f) => f.group === "coleta");
+  const flagOn = (k) => !!d.flags.find((f) => f.key === k)?.enabled;
+  const pv = (k) => d.params.find((p) => p.key === k)?.value;
   const c = d.status?.collector;
   return (
     <>
@@ -234,24 +249,49 @@ export default async function Admin({ searchParams }) {
           <h2>Tráfego do site</h2>
           <p className="muted">
             Totais por mês (UTC), para o relatório que o programa de fansites pede até o dia 3 de cada mês, em
-            fansites@tibia.com. Visita = primeira página aberta numa aba; robôs e quem não roda JavaScript não contam.
+            fansites@tibia.com. Visita = primeira página aberta numa aba; visitantes únicos = pessoas diferentes no
+            mês (estimativa, sem guardar quem é quem). Robôs e quem não roda JavaScript não contam.
           </p>
           {d.traffic.months.length === 0 ? <p className="muted">Nenhuma página contada ainda.</p> : (
             <div className="tbl"><table>
-              <thead><tr><th>Mês</th><th className="n">Páginas vistas</th><th className="n">Visitas</th><th className="n">Visitas por dia</th><th className="n">Dias contados</th></tr></thead>
+              <thead><tr><th>Mês</th><th className="n">Páginas vistas</th><th className="n">Visitas</th><th className="n">Visitantes únicos</th><th className="n">Visitas por dia</th><th className="n">Dias contados</th><th>Relatório</th></tr></thead>
               <tbody>
                 {d.traffic.months.map((x) => (
                   <tr key={x.month}>
                     <td>{x.month}</td>
                     <td className="n">{x.pageviews.toLocaleString("pt-BR")}</td>
                     <td className="n">{x.visits.toLocaleString("pt-BR")}</td>
+                    <td className="n">{x.uniques ? x.uniques.toLocaleString("pt-BR") : "–"}</td>
                     <td className="n">{Math.round(x.visits / Math.max(1, x.days)).toLocaleString("pt-BR")}</td>
                     <td className="n">{x.days}</td>
+                    <td className="muted" style={{ whiteSpace: "normal" }}>{reportStatus(x)}</td>
                   </tr>
                 ))}
               </tbody>
             </table></div>
           )}
+          <h3 style={{ marginTop: 16 }}>Relatório mensal</h3>
+          <p className="muted">
+            {flagOn("traffic_report_email")
+              ? <>Envio automático <b>ligado</b>: no dia {pv("report_day")} de cada mês, o relatório do mês anterior vai para {pv("report_to")}{pv("report_cc") ? ` (cópia para ${pv("report_cc")})` : ""}.</>
+              : <>Envio automático <b>desligado</b> (flag "Envio automático do relatório mensal"). Dá para copiar o texto abaixo e mandar à mão.</>}
+            {" "}Destinatário, dia, e-mail de envio e assinatura ficam nos parâmetros "Relatório de tráfego".
+          </p>
+          {d.traffic.preview?.text ? (
+            <>
+              <p style={{ margin: "8px 0 4px" }}><b>Assunto:</b> <span style={{ userSelect: "all" }}>{d.traffic.preview.subject}</span></p>
+              <pre className="report-preview" style={{ userSelect: "all" }}>{d.traffic.preview.text}</pre>
+            </>
+          ) : <p className="muted">A prévia aparece em até 10 minutos depois do primeiro dia contado.</p>}
+          <form action={reportTest} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            <button type="submit" className="btn">Enviar teste para {pv("smtp_user") || "o e-mail de envio"}</button>
+            <span className="muted">
+              {d.traffic.test_pending ? "teste na fila (sai em até 1 minuto; recarregue a página)"
+                : d.traffic.test_result ? (d.traffic.test_result.ok
+                  ? `último teste enviado em ${fmtTime(d.traffic.test_result.at, "pt")}`
+                  : `último teste falhou: ${d.traffic.test_result.error}`) : ""}
+            </span>
+          </form>
         </section>
       )}
 
