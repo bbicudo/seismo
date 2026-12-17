@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     # a leitura de donos de casa e de membros de guild se ajusta para o total não passar disso.
     daily_request_cap: int = 34000
     retention_days: int = 400  # minutos diários por personagem
-    boosted_retry_minutes: int = 15  # nova leitura da criatura e do chefe do dia enquanto faltarem ou vierem repetidos
+    stale_retry_minutes: int = 15  # nova tentativa quando a TibiaData devolve dados de antes do server save
 
     postgres_host: str = "postgres"
     postgres_db: str = "seismo"

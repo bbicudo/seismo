@@ -103,6 +103,9 @@ continuously and turns it into live statistics, maps and monthly summaries, in P
   `/admin` for the monthly traffic report of the CipSoft fansite programme (flag `traffic_count`).
 - **SEO**: sitemap, robots, canonical and pt/en alternate links, and a preview image for every page.
 - **Daily request cap** (34k by default) that keeps the load on TibiaData predictable.
+- **Stale data guard**: every TibiaData response says when it read tibia.com. Daily data read before the server save
+  (boosted creature and boss, kill statistics) is discarded and fetched again later (`stale_retry_minutes`), and an
+  online list repeated from the previous round is skipped. `/admin` lists the discarded responses of the day.
 
 ## How it works
 

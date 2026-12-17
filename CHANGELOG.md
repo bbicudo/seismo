@@ -23,9 +23,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 
 ### Fixed
 
-- The boosted creature and boss no longer stay on the previous day's when TibiaData still serves its cache right
-  after server save: they are read again every `boosted_retry_minutes` (new parameter, 15 by default) until they
-  change.
+- Stale TibiaData cache no longer gets saved as fresh data. Each response says when TibiaData read tibia.com
+  (`information.timestamp`): the boosted creature and boss and the kill statistics read before the day's server save
+  are discarded and fetched again every `stale_retry_minutes` (new parameter, 15 by default), and raids wait for
+  them; an online list identical to the previous round's is skipped instead of counted. Discarded responses are
+  listed in `/admin`.
 - The admin API routes no longer appear in the public API documentation (`/api/docs`, `/api/openapi.json`), including the ones from separate modules (feedback, traffic).
 
 ## [0.7.0] - 2026-12-17

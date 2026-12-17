@@ -134,11 +134,13 @@ async def status_payload(response: Response):
         """
     ))[0]
     errors_by = await r.hgetall(f"seismo:errors_by:{day}")
+    stale_by = await r.hgetall(f"seismo:stale_by:{day}")
     errors = sorted(({"kind": k.split("|")[0], "reason": k.split("|")[-1], "n": int(v)} for k, v in errors_by.items()),
                     key=lambda e: -e["n"])
     cache(response, 15)
     return {
         "errors_by": errors,
+        "stale_by": sorted(({"kind": k, "n": int(v)} for k, v in stale_by.items()), key=lambda e: -e["n"]),
         "daily_jobs": jobs,
         "progress": progress,
         "collector": {

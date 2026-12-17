@@ -14,10 +14,10 @@ from psycopg_pool import AsyncConnectionPool
 from redis.asyncio import Redis
 
 from . import events, hunts, params, raids
-from .logic import game_day
+from .logic import game_day, server_save_of
 from .privacy import Optouts, process_queue
 from .settings import Settings
-from .tibiadata import NotFound, TibiaData
+from .tibiadata import NotFound, Stale, TibiaData
 
 log = logging.getLogger("seismo.jobs")
 
@@ -27,6 +27,11 @@ TOWNS = [
     "Thais", "Venore", "Yalahar",
 ]
 SAVE_MARGIN = timedelta(minutes=15)
+DEPENDS = {"raids": "killstats"}  # raids usa as kill statistics do dia
+
+
+class NotFresh(Exception):
+    """A coleta recebeu dados de antes do server save; não é marcada como feita e volta mais tarde."""
 # coleta diária -> feature flag que a controla (área administrativa)
 JOB_FLAGS = {
     "events": "collect_events",
@@ -119,8 +124,17 @@ class DailyJobs:
             if flag and not flags.get(flag, True):
                 continue  # desligada na área administrativa: volta a rodar quando for religada
             if await self.redis.get(f"seismo:job:{job}:day") != day.isoformat():
+                if await self.redis.get(f"seismo:job:{job}:wait"):
+                    continue  # a TibiaData ainda servia dados de antes do server save; tenta de novo mais tarde
+                if job in DEPENDS and await self.redis.get(f"seismo:job:{DEPENDS[job]}:day") != day.isoformat():
+                    continue  # espera a coleta da qual depende
                 t0 = time.monotonic()
-                items = await fn(day)
+                try:
+                    items = await fn(day)
+                except NotFresh as exc:
+                    await self.redis.set(f"seismo:job:{job}:wait", "1", ex=self.s.stale_retry_minutes * 60)
+                    log.info("coleta %s do dia %s: %s; nova tentativa em %d min", job, day, exc, self.s.stale_retry_minutes)
+                    return True
                 await self.record(job, day, items, time.monotonic() - t0)
                 return True
         if flags.get("collect_events", True) and await self.retry_boosted(day):
@@ -142,12 +156,12 @@ class DailyJobs:
 
     # ---------- eventos e destaques do dia (poucas requisições) ----------
     async def job_events(self, day: date) -> int:
-        return await events.collect(self.pool, self.td, self.call, day, self.s.user_agent)
+        return await events.collect(self.pool, self.td, self.call, day, self.s.user_agent, server_save_of(day))
 
     async def retry_boosted(self, day: date) -> bool:
-        """A criatura e o chefe do dia ficam sem registro se a TibiaData estava fora do ar na coleta de eventos, e
-        ficam iguais aos de ontem se ela ainda servia o cache de antes do server save. Nos dois casos, tenta de novo
-        a cada boosted_retry_minutes até mudar (poucas requisições), sem segurar as outras coletas."""
+        """A criatura e o chefe do dia ficam sem registro se a TibiaData estava fora do ar na coleta de eventos ou se
+        ainda servia o cache de antes do server save. Tenta de novo a cada stale_retry_minutes até conseguir (poucas
+        requisições), sem segurar as outras coletas. Repetir o de ontem também dispara nova leitura, por garantia."""
         if await self.redis.get("seismo:job:events:day") != day.isoformat() or await self.redis.get("seismo:boosted:retry"):
             return False
         async with self.pool.connection() as conn:
@@ -159,7 +173,7 @@ class DailyJobs:
         stale = not missing and (today[0] == yesterday[0] or today[1] == yesterday[1])
         if not missing and not stale:
             return False
-        await self.redis.set("seismo:boosted:retry", "1", ex=self.s.boosted_retry_minutes * 60)
+        await self.redis.set("seismo:boosted:retry", "1", ex=self.s.stale_retry_minutes * 60)
         log.info("destaques do dia %s %s; tentando de novo", day, "ainda sem registro" if missing else "iguais aos de ontem")
         await self.job_events(day)
         return True
@@ -184,11 +198,19 @@ class DailyJobs:
     # ---------- kill statistics ----------
     async def job_killstats(self, day: date) -> int:
         stats_day = day - timedelta(days=1)   # "last day" = o dia que fechou no último server save
-        total = 0
+        after = server_save_of(day)           # leitura da TibiaData anterior ao save = ainda o dia de antes
+        done_key = f"seismo:killstats:done:{day.isoformat()}"
+        done = await self.redis.smembers(done_key)
+        total, stale = 0, []
         for wid, name in await self.worlds():
+            if name in done:
+                continue
             try:
-                entries = await self.call(self.td.killstatistics, name)
+                entries = await self.call(self.td.killstatistics, name, after)
             except NotFound:
+                continue
+            except Stale:
+                stale.append(name)
                 continue
             rows = [
                 (wid, stats_day, e["race"], int(e.get("last_day_killed") or 0), int(e.get("last_day_players_killed") or 0))
@@ -206,7 +228,11 @@ class DailyJobs:
                         """,
                         rows,
                     )
+            await self.redis.sadd(done_key, name)
+            await self.redis.expire(done_key, 3 * 86400)
             total += len(rows)
+        if stale:
+            raise NotFresh(f"{len(stale)} mundos com kill statistics de antes do server save")
         return total
 
     # ---------- guilds ----------

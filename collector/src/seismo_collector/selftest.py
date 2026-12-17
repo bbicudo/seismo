@@ -6,8 +6,10 @@ from .events import event_kinds, parse_window
 from .raids import load_seed, race_keys, spawn_kind
 from .logic import (
     battleye_type,
-    activity_counts, cycle_slot, decode_player, diff_snapshots, encode_player, game_day, level_band, split_minutes,
+    activity_counts, cycle_slot, decode_player, diff_snapshots, encode_player, game_day, level_band, server_save_of,
+    split_minutes,
 )
+from .tibiadata import fetched_at
 
 
 def utc(*a: int) -> datetime:
@@ -67,6 +69,13 @@ def main() -> None:
     assert battleye_type({"battleye_protected": True, "battleye_date": "release"}) == "green"
     assert battleye_type({"battleye_protected": True, "battleye_date": "2017-08-29"}) == "yellow"
     assert battleye_type({"battleye_protected": False, "battleye_date": ""}) is None
+    # server save: 10:00 de Berlim = 09:00 UTC no inverno, 08:00 UTC no verão
+    assert server_save_of(date(2026, 12, 17)) == utc(2026, 12, 17, 9)
+    assert server_save_of(date(2026, 7, 1)) == utc(2026, 7, 1, 8)
+    # horário em que a TibiaData leu os dados
+    assert fetched_at({"information": {"timestamp": "2026-12-17T08:55:00Z"}}) == utc(2026, 12, 17, 8, 55)
+    assert fetched_at({"information": {}}) is None and fetched_at({}) is None
+    assert fetched_at({"information": {"timestamp": "ontem"}}) is None
     print("selftest ok")
 
 
