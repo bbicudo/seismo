@@ -8,6 +8,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Each version has
 ### Added
 
 - Flag `ui_beta_badge` to show or hide the "beta" badge next to the site name.
+- A "?" next to each world's health index explains the number: value and position of each signal, the weights and
+  the sum (hover on desktop, tap on mobile; flag `ui_health_help`).
 
 ### Changed
 
