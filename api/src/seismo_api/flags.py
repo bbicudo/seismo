@@ -8,6 +8,8 @@ FLAGS: list[dict] = [
      "help": "Quando cada mundo joga, por dia da semana e hora, com filtros."},
     {"key": "page_health_index", "group": "site", "label": "Índice de saúde",
      "help": "Nota de 0 a 100 de cada mundo (tendência de online, retenção, personagens novos e transfers) e ranking na página inicial."},
+    {"key": "ui_health_help", "group": "site", "label": "Explicação do índice de saúde",
+     "help": "Ícone \"?\" ao lado da nota do índice de saúde, com a conta de cada mundo (sinais, posições e pesos)."},
     {"key": "page_transfer_flows", "group": "site", "label": "Fluxo de transfers",
      "help": "De quais mundos chegam e para quais vão os transfers de cada mundo."},
     {"key": "page_vocations", "group": "site", "label": "Vocações",

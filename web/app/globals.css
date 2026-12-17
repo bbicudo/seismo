@@ -295,3 +295,32 @@ td.place small { display: block; color: var(--muted); font-size: 12px; }
 .fb-form textarea { resize: vertical; }
 .fb-form button { justify-self: start; }
 .fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* "?" com explicação (índice de saúde): hover no computador, toque no celular */
+.help-tip { position: relative; display: inline-block; vertical-align: middle; margin-left: 6px; }
+.help-btn { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--muted); background: var(--panel); color: var(--muted);
+  font: 700 11px/16px var(--f-body), sans-serif; padding: 0; cursor: help; text-align: center; }
+.help-btn:hover, .help-btn[aria-expanded="true"] { border-color: var(--red); color: var(--red); }
+.help-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.help-box { position: absolute; z-index: 50; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  width: min(360px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 8px; text-align: left;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25); font: 400 13px/1.45 var(--f-body), sans-serif; letter-spacing: 0;
+  text-transform: none; white-space: normal; }
+.help-title { font: 600 15px var(--f-body), sans-serif; padding-right: 20px; }
+.help-p { display: block; }
+.help-p.soft { color: var(--muted); font-size: 12px; }
+.help-rows { display: flex; flex-direction: column; gap: 6px; }
+.help-row { display: flex; flex-direction: column; border-left: 3px solid var(--red); padding-left: 8px; }
+.help-row.off { border-left-color: var(--line); color: var(--muted); }
+.help-name { font-weight: 600; }
+.help-nums { font: 12px var(--f-mono), monospace; color: var(--muted); }
+.help-nums b, .help-calc b { color: var(--ink); font: inherit; font-weight: 700; display: inline; }
+.help-calc { display: block; font: 12px var(--f-mono), monospace; background: var(--paper); border-radius: 4px; padding: 6px 8px; }
+.help-close { display: none; position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--muted);
+  font: 400 22px/1 var(--f-body), sans-serif; cursor: pointer; padding: 2px 6px; }
+@media (max-width: 640px) {
+  .help-box { position: fixed; top: auto; bottom: 12px; left: 12px; right: 12px; transform: none; width: auto;
+    max-height: 75vh; overflow-y: auto; }
+  .help-close { display: block; }
+}

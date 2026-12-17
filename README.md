@@ -93,6 +93,8 @@ continuously and turns it into live statistics, maps and monthly summaries, in P
   TibiaData's `battleye_date` (flag `filter_battleye`).
 - **Mobile cards**: on phones, wide tables (hunts, raids, guilds, houses, event impact) turn into one card per row,
   with each number labelled by its column (flag `ui_mobile_cards`).
+- **Health index explanation**: a "?" next to the score shows each signal, its position among the worlds, its weight
+  and the sum (flag `ui_health_help`).
 - **Beta badge** next to the site name, which can be turned off when the site leaves beta (flag `ui_beta_badge`).
 - **Suggest a fix**: "Found a mistake?" link in the footer and on the utils pages, with a form to pick the tool (or
   "another part of the site") and describe the mistake; suggestions show up in `/admin`, no name, e-mail or IP is
