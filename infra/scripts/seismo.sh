@@ -5,6 +5,7 @@
 #   seismo.sh logs [serviço]        últimos logs
 #   seismo.sh lab-user <nome>       cria/troca o usuário do basic auth (pede a senha sem mostrar)
 #   seismo.sh admin-user <nome>     cria/troca o login da área /admin (pede a senha sem mostrar)
+#   seismo.sh smtp-password         grava a senha do e-mail que envia o relatório mensal (pede sem mostrar)
 #   seismo.sh prune                 limpa imagens e cache de build com mais de 7 dias
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -28,6 +29,16 @@ case "${1:-status}" in
     if [ -n "${IFACE:-}" ]; then echo; echo "== fila de saída ($IFACE)"; tc qdisc show dev "$IFACE"; fi;;
   logs)
     $DC logs --tail 100 "${2:-collector}";;
+  smtp-password)
+    # senha (ou senha de app) da conta de e-mail configurada no /admin em "E-mail de envio"
+    read -r -s -p "Senha do e-mail de envio: " PW; echo
+    read -r -s -p "Repita a senha: " PW2; echo
+    [ "$PW" = "$PW2" ] || { echo "As senhas não conferem."; exit 1; }
+    install -d -m 0700 secrets
+    # escreve no mesmo arquivo (o container já o enxerga, sem reiniciar)
+    umask 022; printf '%s' "$PW" > secrets/smtp_password; chmod 0644 secrets/smtp_password
+    unset PW PW2
+    echo "senha gravada em secrets/smtp_password. Teste pelo botão \"Enviar teste\" no /admin.";;
   lab-user|admin-user)
     FILE=infra/caddy/$([ "$1" = admin-user ] && echo admin || echo auth).caddy
     # nomes de área diferentes: o navegador guarda uma senha para cada área e não mistura as duas
