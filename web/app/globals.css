@@ -336,13 +336,15 @@ td.place small { display: block; color: var(--muted); font-size: 12px; }
 .chart.fill { flex: 1; display: flex; flex-direction: column; min-height: 240px; padding: 0 6px 0 48px; }
 .chart.fill .plot { position: relative; flex: 1; margin-top: 8px; touch-action: pan-y; cursor: crosshair; }
 .chart.fill svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.chart.fill .dayline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.chart.fill .dayline { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .45; }
 .chart.fill .yt { position: absolute; left: -48px; width: 40px; text-align: right; transform: translateY(-50%);
   color: var(--muted); font: 11px var(--f-mono), monospace; pointer-events: none; }
 .chart.fill .xticks { position: relative; height: 22px; margin-top: 6px; }
 .chart.fill .xt { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap;
   color: var(--muted); font: 11px var(--f-mono), monospace; }
 .chart.fill .xt.day { color: var(--ink); }
+.chart.fill .xt.start { transform: none; }
+.chart.fill .xt.end { transform: translateX(-100%); }
 .chart.fill .dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
   background: var(--red); box-shadow: 0 0 0 3px var(--panel); pointer-events: none; }
 .chart.fill .dot.now { pointer-events: auto; }

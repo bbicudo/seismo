@@ -92,7 +92,8 @@ export default function FillChart({ points, locale = "pt", label, nowLabel = "ag
       </div>
       <div className="xticks">
         {ticks.map((k) => (
-          <span key={k.t} className={`xt${k.midnight ? " day" : ""}`} style={{ left: `${X(k.t) / 10}%` }}>
+          <span key={k.t} className={`xt${k.midnight ? " day" : ""}${X(k.t) < 60 ? " start" : X(k.t) > 940 ? " end" : ""}`}
+                style={{ left: `${X(k.t) / 10}%` }}>
             {k.midnight ? fDay.format(new Date(k.t)) : fHour.format(new Date(k.t))}
           </span>
         ))}
