@@ -333,15 +333,27 @@ td.place small { display: block; color: var(--muted); font-size: 12px; }
 
 /* gráfico que ocupa a altura toda do card (home: ao lado da tabela de mortes) */
 .chart-card { display: flex; flex-direction: column; }
-.chart.fill { flex: 1; display: flex; flex-direction: column; min-height: 240px; padding-left: 48px; }
-.chart.fill .plot { position: relative; flex: 1; margin-top: 6px; }
+.chart.fill { flex: 1; display: flex; flex-direction: column; min-height: 240px; padding: 0 6px 0 48px; }
+.chart.fill .plot { position: relative; flex: 1; margin-top: 8px; touch-action: pan-y; cursor: crosshair; }
 .chart.fill svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart.fill .dayline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
 .chart.fill .yt { position: absolute; left: -48px; width: 40px; text-align: right; transform: translateY(-50%);
-  color: var(--muted); font: 11px var(--f-mono), monospace; }
+  color: var(--muted); font: 11px var(--f-mono), monospace; pointer-events: none; }
 .chart.fill .xticks { position: relative; height: 22px; margin-top: 6px; }
 .chart.fill .xt { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap;
   color: var(--muted); font: 11px var(--f-mono), monospace; }
+.chart.fill .xt.day { color: var(--ink); }
+.chart.fill .dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: var(--red); box-shadow: 0 0 0 3px var(--panel); pointer-events: none; }
+.chart.fill .dot.now { pointer-events: auto; }
+.chart.fill .cross { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--muted); opacity: .5; pointer-events: none; }
+.chart.fill .tip { position: absolute; top: 4px; margin-left: 10px; white-space: nowrap; pointer-events: none;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px;
+  font: 12px var(--f-mono), monospace; color: var(--muted); }
+.chart.fill .tip.left { transform: translateX(-100%); margin-left: -10px; }
+.chart.fill .tip b { color: var(--ink); font-weight: 600; }
+.chart.fill .tip em { display: block; font-style: normal; color: var(--brass); }
 @media (max-width: 640px) {
   .chart.fill { min-height: 200px; }
-  .chart.fill .xt.odd { display: none; }
+  .chart.fill .xt:not(.day) { display: none; }
 }
