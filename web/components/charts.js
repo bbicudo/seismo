@@ -15,8 +15,9 @@ function niceMax(v) {
  * points: [{ t: ISO, v: number, peak?: number }]
  * Desenha a média como linha com área, e o pico (se houver) como linha tracejada fina.
  */
-export function TimeChart({ points, locale = "pt", height = 220, label, peakLabel = "pico", shade = [] }) {
+export function TimeChart({ points, locale = "pt", height = 220, label, peakLabel = "pico", shade = [], fill = false }) {
   if (!points || points.length < 2) return null;
+  if (fill) return <FillChart points={points} locale={locale} label={label} peakLabel={peakLabel} />;
   const W = 900, H = height, L = 52, R = 12, T = 10, B = 26;
   const ts = points.map((p) => new Date(p.t).getTime());
   const t0 = ts[0], t1 = ts[ts.length - 1];
@@ -73,6 +74,58 @@ export function TimeChart({ points, locale = "pt", height = 220, label, peakLabe
           <rect key={b.xa} className="hit" x={b.xa} y={T} width={b.w} height={H - T - B}><title>{b.tip}</title></rect>
         ))}
       </svg>
+    </div>
+  );
+}
+
+/**
+ * Mesmo gráfico do TimeChart, mas ocupando toda a altura do card (para ficar ao lado de uma tabela mais alta).
+ * Só a área desenhada estica (preserveAspectRatio="none", linhas sem engrossar); os textos dos eixos são HTML
+ * e mantêm o tamanho normal.
+ */
+function FillChart({ points, locale, label, peakLabel }) {
+  const ts = points.map((p) => new Date(p.t).getTime());
+  const t0 = ts[0], t1 = ts[ts.length - 1];
+  const vmax = niceMax(Math.max(...points.map((p) => p.peak ?? p.v)));
+  const X = (t) => ((t - t0) / (t1 - t0 || 1)) * 1000;
+  const Y = (v) => (1 - v / vmax) * 100;
+  const line = points.map((p, i) => `${i ? "L" : "M"}${X(ts[i]).toFixed(1)},${Y(p.v).toFixed(2)}`).join("");
+  const area = `${line}L1000,100L0,100Z`;
+  const peak = points[0].peak != null
+    ? points.map((p, i) => `${i ? "L" : "M"}${X(ts[i]).toFixed(1)},${Y(p.peak).toFixed(2)}`).join("") : null;
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * vmax);
+  const fmtTick = new Intl.DateTimeFormat(NUM[locale], { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: ZONE[locale] });
+  const fmtTip = new Intl.DateTimeFormat(NUM[locale], { dateStyle: "short", timeStyle: "short", timeZone: ZONE[locale] });
+  const nf = new Intl.NumberFormat(NUM[locale]);
+  const xTicks = Array.from({ length: 6 }, (_, i) => t0 + ((t1 - t0) * i) / 5);
+  const step = Math.max(1, Math.ceil(points.length / 180));
+  const bands = [];
+  for (let i = 0; i < points.length; i += step) {
+    const j = Math.min(points.length - 1, i + step - 1);
+    const xa = X(ts[i]) - (i ? (X(ts[i]) - X(ts[i - 1])) / 2 : 0);
+    const xb = X(ts[j]) + (j < points.length - 1 ? (X(ts[j + 1]) - X(ts[j])) / 2 : 0);
+    const p = points[i];
+    bands.push({ xa, w: Math.max(0.5, xb - xa), tip: `${fmtTip.format(new Date(p.t))}: ${nf.format(p.v)}${p.peak != null ? ` (${peakLabel} ${nf.format(p.peak)})` : ""}` });
+  }
+  return (
+    <div className="chart fill" role="img" aria-label={label}>
+      <div className="plot">
+        {yTicks.map((v) => <span key={v} className="yt" style={{ top: `${Y(v)}%` }}>{nf.format(Math.round(v))}</span>)}
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          {yTicks.map((v) => <line key={v} className="gridline" x1={0} x2={1000} y1={Y(v)} y2={Y(v)} vectorEffect="non-scaling-stroke" />)}
+          <path className="area" d={area} />
+          {peak && <path className="peak" d={peak} vectorEffect="non-scaling-stroke" />}
+          <path className="series" d={line} vectorEffect="non-scaling-stroke" />
+          {bands.map((b) => (
+            <rect key={b.xa} className="hit" x={b.xa} y={0} width={b.w} height={100}><title>{b.tip}</title></rect>
+          ))}
+        </svg>
+      </div>
+      <div className="xticks">
+        {xTicks.map((t, i) => (
+          <span key={t} className={`xt${i % 2 ? " odd" : ""}`} style={{ left: `${(i / 5) * 100}%` }}>{fmtTick.format(new Date(t))}</span>
+        ))}
+      </div>
     </div>
   );
 }
