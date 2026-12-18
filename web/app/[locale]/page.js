@@ -1,4 +1,4 @@
-import { TimeChart } from "../../components/charts";
+import FillChart from "../../components/fill-chart";
 import { api, enc, fmtDate, fmtNum } from "../../lib/api";
 import { dict, fmt } from "../../lib/i18n";
 import { it, signed, trendClass } from "../../lib/insights-i18n";
@@ -71,7 +71,7 @@ export default async function Overview({ params, searchParams }) {
       <div className={on(f, "page_kills") ? "grid2" : undefined}>
         <section className="card chart-card">
           <h2>{t.total_48h}</h2>
-          <TimeChart points={points} locale={locale} label={t.total_48h} peakLabel={t.peak} fill />
+          {points.length > 1 && <FillChart points={points} locale={locale} label={t.total_48h} nowLabel={t.now} />}
         </section>
         {on(f, "page_kills") && (
           <section className="card">
