@@ -68,10 +68,10 @@ export default async function Overview({ params, searchParams }) {
         <p className="muted" style={{ marginTop: 10 }}><a href={`/${locale}/events`}>{t.all_events} →</a></p>
       </section>}
 
-      <div className={on(f, "page_kills") ? "grid2" : undefined}>
+      <div className={on(f, "page_kills") ? "grid2 start" : undefined}>
         <section className="card">
           <h2>{t.total_48h}</h2>
-          <TimeChart points={points} locale={locale} label={t.total_48h} peakLabel={t.peak} />
+          <TimeChart points={points} locale={locale} label={t.total_48h} peakLabel={t.peak} height={320} />
         </section>
         {on(f, "page_kills") && (
           <section className="card">

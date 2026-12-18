@@ -49,6 +49,7 @@ h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
 .stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; font-family: var(--f-mono), monospace; }
 .stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; }
+.grid2.start { align-items: start; } /* cada card com a própria altura, sem espaço vazio embaixo do gráfico */
 @media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 .pill { display: inline-block; font: 12px var(--f-mono), monospace; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
 .pill.on { color: var(--ok); } .pill.off { color: var(--brass); } .pill.red { color: var(--red); }
