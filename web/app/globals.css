@@ -341,8 +341,6 @@ td.place small { display: block; color: var(--muted); font-size: 12px; }
 .chart.fill .xticks { position: relative; height: 22px; margin-top: 6px; }
 .chart.fill .xt { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap;
   color: var(--muted); font: 11px var(--f-mono), monospace; }
-.chart.fill .xt:first-child { transform: none; }
-.chart.fill .xt:last-child { transform: translateX(-100%); }
 @media (max-width: 640px) {
   .chart.fill { min-height: 200px; }
   .chart.fill .xt.odd { display: none; }

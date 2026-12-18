@@ -97,7 +97,8 @@ function FillChart({ points, locale, label, peakLabel }) {
   const fmtTick = new Intl.DateTimeFormat(NUM[locale], { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: ZONE[locale] });
   const fmtTip = new Intl.DateTimeFormat(NUM[locale], { dateStyle: "short", timeStyle: "short", timeZone: ZONE[locale] });
   const nf = new Intl.NumberFormat(NUM[locale]);
-  const xTicks = Array.from({ length: 6 }, (_, i) => t0 + ((t1 - t0) * i) / 5);
+  // 4 horários centrados em cada quarto do gráfico: nenhum encosta na borda nem no vizinho
+  const xFrac = [0.125, 0.375, 0.625, 0.875];
   const step = Math.max(1, Math.ceil(points.length / 180));
   const bands = [];
   for (let i = 0; i < points.length; i += step) {
@@ -122,8 +123,8 @@ function FillChart({ points, locale, label, peakLabel }) {
         </svg>
       </div>
       <div className="xticks">
-        {xTicks.map((t, i) => (
-          <span key={t} className={`xt${i % 2 ? " odd" : ""}`} style={{ left: `${(i / 5) * 100}%` }}>{fmtTick.format(new Date(t))}</span>
+        {xFrac.map((f, i) => (
+          <span key={f} className={`xt${i % 2 ? " odd" : ""}`} style={{ left: `${f * 100}%` }}>{fmtTick.format(new Date(t0 + (t1 - t0) * f))}</span>
         ))}
       </div>
     </div>
