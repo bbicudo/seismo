@@ -2,7 +2,8 @@
 
 // Gráfico de linha que ocupa toda a altura do card (home, ao lado da tabela de mortes).
 // Só a área desenhada estica (preserveAspectRatio="none", linhas sem engrossar); textos e marcadores são HTML
-// e mantêm o tamanho normal. Ao passar o mouse ou tocar, uma linha vertical e uma etiqueta mostram o valor.
+// e mantêm o tamanho normal. Ao passar o mouse ou tocar, uma linha vertical e uma etiqueta mostram o valor
+// (no toque, a etiqueta fica até o próximo toque, porque o dedo "sai" do gráfico assim que solta).
 
 import { useRef, useState } from "react";
 
@@ -68,7 +69,7 @@ export default function FillChart({ points, locale = "pt", label, nowLabel = "ag
   const h = hover != null ? { x: X(ts[hover]) / 10, y: Y(points[hover].v), p: points[hover], t: ts[hover] } : null;
   return (
     <div className="chart fill" role="img" aria-label={label}>
-      <div className="plot" ref={ref} onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHover(null)}>
+      <div className="plot" ref={ref} onPointerMove={move} onPointerDown={move} onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}>
         {yTicks.map((v) => <span key={v} className="yt" style={{ top: `${Y(v)}%` }}>{nf.format(Math.round(v))}</span>)}
         <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
           {yTicks.map((v) => <line key={v} className="gridline" x1={0} x2={1000} y1={Y(v)} y2={Y(v)} vectorEffect="non-scaling-stroke" />)}
